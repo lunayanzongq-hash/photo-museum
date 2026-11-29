@@ -52,11 +52,11 @@
     },
     "15.jpg": {
       "status": "done",
-      "sourceHash": "3e64b0b24c2858a64095c4e570ae8ec3fb7a4011c0a496b5231f416664e47947",
+      "sourceHash": "3a3313c80a806d32aa56626da7210dbc87d415cfa96834ce6cc33921224f83a9",
       "backupFile": "15.jpg",
       "paramVersion": "cb02a7a99ae9b1ae",
-      "outputHash": "3f3e5f527223089948a827dd627171793a137d93b89f01cd72562bdb653d8b2a",
-      "thumbHash": "6c198622b78703dfee62cde75378817f037471dbbe0b0212dc9b3c7aa09f1b4b"
+      "outputHash": "a59e9338c3757fae01354a34b1475f8d27150f073d8e3cbdcdf79fac3f345ee7",
+      "thumbHash": "647624b98cde9cf84d6791f9b0cf4e15b87a9ad50173e536ac862f53734f088e"
     },
     "16.jpg": {
       "status": "done",
@@ -68,11 +68,11 @@
     },
     "17.jpg": {
       "status": "done",
-      "sourceHash": "a7d1658b4b32b63a5eaaa4424959c5d27727c142fe50f9f19eb7ea05f8d90a8d",
+      "sourceHash": "534a41c21028f0095917bd2757ee9752110d4c30f448676a7f78015102b171a1",
       "backupFile": "17.jpg",
       "paramVersion": "cb02a7a99ae9b1ae",
-      "outputHash": "5c9b692f7060e0ca907c4f79ca5eb8c1945d20a5e7f69b12c69a8e593297ffdd",
-      "thumbHash": "a05781bbd466edf6e367a27053d411e7f2f04c00605536c2950ce46f113fbb21"
+      "outputHash": "7010f130e0373ed712ae72f25fd2f90ef9610ef3d7c97b986b40334b2f4e6b8d",
+      "thumbHash": "be50d7a1f752f337f0ad2eb704707e8e792c3004603e5ed5e091a9086b13febf"
     },
     "18.jpg": {
       "status": "done",
@@ -100,11 +100,11 @@
     },
     "20.jpg": {
       "status": "done",
-      "sourceHash": "4920c23d40a24f97a189fcffb1720b0a4a575c74f5f721250bb11b28d7259337",
+      "sourceHash": "0558bd3733bd1cb01879236bcf1e20c1f7d6f5cb16df3bd0baef6e13f5614a83",
       "backupFile": "20.jpg",
       "paramVersion": "cb02a7a99ae9b1ae",
-      "outputHash": "02a14193ca873ccc01f3f677e6a0ee57365287c9f5f2c951e50426b71aff8c0d",
-      "thumbHash": "5863a9109d5d27c7f2e652c10905effc0ad17f5a0eb74e6e3e04d3c3750b8771"
+      "outputHash": "da1440d94acb0164695fd2416dfa8eb5a656de5f026a23cf372887bfec82b157",
+      "thumbHash": "4c4c2ed69a51df2c02b1babfcee40ed8838013009de26cbfc1701494f4007471"
     },
     "21.jpg": {
       "status": "done",
@@ -132,11 +132,11 @@
     },
     "24.jpg": {
       "status": "done",
-      "sourceHash": "7e51320fbceb3cd3ee4b19693e64bc28e295a9ea1574a5549f9e52a84c12a1ef",
+      "sourceHash": "ba2409f8f7760842cc4ba9324a1535f66a2aa0137950ae1b09308fcc5cd00438",
       "backupFile": "24.jpg",
       "paramVersion": "cb02a7a99ae9b1ae",
-      "outputHash": "4d8c2b997bc024801b0c6f69b81e28ae9a3408a9429a1e926903b889a3b8c3a7",
-      "thumbHash": "02a162133012e44bf70b4779051b12e53374f7de5a40166744c20f466cab6ddf"
+      "outputHash": "ce172c5c347e79162fac28985eff4e42fdcfa67144ba10afeae5753e88b9e8c9",
+      "thumbHash": "09371702f52c7e16e4b72d94865b004a8d8b5f31e80dae1ddfde5d803ca13d02"
     },
     "25.jpg": {
       "status": "done",
@@ -258,6 +258,14 @@
       "outputHash": "81c3e262b73e4c0799282fa576aff76b93f887eded04cd23b4f8e2adfb89abdd",
       "thumbHash": "15ad03bb86664a2d0023684b789a85a4894b3216552270fd40f9b43acae732cd"
     },
+    "39.jpg": {
+      "status": "done",
+      "sourceHash": "f6358c00239868a476a788f2d3b04e66b513cb979ecab9cd42c25c43e7b6f7f1",
+      "backupFile": "39.jpg",
+      "paramVersion": "cb02a7a99ae9b1ae",
+      "outputHash": "21302d0ea10896d13b6f16a2d9c8138c59b2877d12ce628d9b92c39a9bc40697",
+      "thumbHash": "fa9dc0777ddb7fe15afc223c15540d75935805cbe98123803d7c5ba01b24a8b9"
+    },
     "4.jpg": {
       "status": "done",
       "sourceHash": "49573c3696029c3dec3ea7dd169d4147163a4a5370e7ab1c966b6618c9e3c759",
@@ -265,6 +273,30 @@
       "paramVersion": "cb02a7a99ae9b1ae",
       "outputHash": "336eedee5b2f06e763dca019c22368e22183b28fcfed6aee408ec6d6b8ead2d2",
       "thumbHash": "afd40b76a244e4525bea13382dfb21a81e596885b07ec24804b38e50f0576c85"
+    },
+    "40.jpg": {
+      "status": "done",
+      "sourceHash": "062ce70bf00371a510cf103443be741ed42c1195aef61e691f60d4a5d57c9aa9",
+      "backupFile": "40.jpg",
+      "paramVersion": "cb02a7a99ae9b1ae",
+      "outputHash": "4ad8a69799921a729f540b09a50c1212c69f87e87cdf31ee291c59d6265a715e",
+      "thumbHash": "56818d58f911739d6d14b60c1ccbc4a1d985a7e4f49164ba0b91914d251484d8"
+    },
+    "41.jpg": {
+      "status": "done",
+      "sourceHash": "873f2c30a6c43b25c56ae53c3c57972e97db88f8a6fbb91b86ba7a99f10ad177",
+      "backupFile": "41.jpg",
+      "paramVersion": "cb02a7a99ae9b1ae",
+      "outputHash": "efbc5678584484dd9ebc21071b7ce1c20cf69bb827d7fa0114cf82b991a9657e",
+      "thumbHash": "62ce393f8937e9849bc33758c5b6e004abaa3917fccd114252f1a2199b3de866"
+    },
+    "42.jpg": {
+      "status": "done",
+      "sourceHash": "3a4b5edc29369b9a62191278188061d98574ec5b87107b3f4633ba02c9bb221d",
+      "backupFile": "42.jpg",
+      "paramVersion": "cb02a7a99ae9b1ae",
+      "outputHash": "c1ef76fd17f4dafe140a24cb57a8a9027ec07d611b6d8388817b9ed829ca3036",
+      "thumbHash": "e3f4be216a7f738e931d8e06994ffd93fcf865507e363fc3a28adba0cf607898"
     },
     "5.jpg": {
       "status": "done",
@@ -329,6 +361,14 @@
       "paramVersion": "cb02a7a99ae9b1ae",
       "outputHash": "0d67eb3b428df74a3739793c446018aab975468bd51cdadcf8a7af40c0d8d244",
       "thumbHash": "ebc2a6e390e69e98aa4ff5c9fcf7d63618ef0b2c2fe2ef46036116566e7fe739"
+    },
+    "微信图片_20261004215748_192_7.jpg": {
+      "status": "done",
+      "sourceHash": "340974203b46c0e51910f50c58820cf01f7501688a74961b5e2f2c03b2495b55",
+      "backupFile": "微信图片_20261004215748_192_7.jpg",
+      "paramVersion": "cb02a7a99ae9b1ae",
+      "outputHash": "469ac74cd7cd5853263c5c9dd890b580afbf028925609361ebcb1065719fe548",
+      "thumbHash": "8553364cc49e163a1f38c695faa2adb3e5914adcb8009dd1b046f18b143b2edc"
     }
   }
 }
