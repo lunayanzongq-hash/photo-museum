@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh">
 <head>
@@ -288,51 +287,58 @@ body.off .nb:focus-visible .lift {
   </radialGradient>
 
   <!-- 收音机木材 -->
+
   <linearGradient id="woodMain" x1="0" y1="0" x2=".9" y2="1">
-    <stop offset="0" stop-color="#bc8b57"/>
-    <stop offset=".18" stop-color="#91623b"/>
-    <stop offset=".48" stop-color="#684125"/>
-    <stop offset=".8" stop-color="#49301e"/>
-    <stop offset="1" stop-color="#2c1a11"/>
+    <stop offset="0" stop-color="#a98259"/>
+    <stop offset=".18" stop-color="#89613e"/>
+    <stop offset=".48" stop-color="#68452d"/>
+    <stop offset=".8" stop-color="#49301f"/>
+    <stop offset="1" stop-color="#2c1b12"/>
   </linearGradient>
 
   <linearGradient id="woodSide" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#a97848"/>
-    <stop offset=".45" stop-color="#684328"/>
-    <stop offset="1" stop-color="#29170f"/>
+    <stop offset="0" stop-color="#98734d"/>
+    <stop offset=".45" stop-color="#68472e"/>
+    <stop offset="1" stop-color="#291a12"/>
   </linearGradient>
 
   <linearGradient id="woodTop" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#c0925c"/>
-    <stop offset=".45" stop-color="#95623a"/>
-    <stop offset="1" stop-color="#654025"/>
+    <stop offset="0" stop-color="#ad875d"/>
+    <stop offset=".45" stop-color="#89613e"/>
+    <stop offset="1" stop-color="#65452b"/>
   </linearGradient>
 
   <linearGradient id="faceWood" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#8b603b"/>
-    <stop offset=".45" stop-color="#624027"/>
-    <stop offset="1" stop-color="#3c2417"/>
+    <stop offset="0" stop-color="#806044"/>
+    <stop offset=".45" stop-color="#62432d"/>
+    <stop offset="1" stop-color="#3c291c"/>
   </linearGradient>
+
+  <!-- 略微降低金属亮度，让黄铜显得有使用痕迹 -->
 
   <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#fff0bd"/>
-    <stop offset=".22" stop-color="#e6c17f"/>
-    <stop offset=".48" stop-color="#98703e"/>
-    <stop offset=".7" stop-color="#e3bd78"/>
-    <stop offset="1" stop-color="#76502b"/>
+    <stop offset="0" stop-color="#d9c397"/>
+    <stop offset=".22" stop-color="#c4a36d"/>
+    <stop offset=".48" stop-color="#806344"/>
+    <stop offset=".7" stop-color="#b99760"/>
+    <stop offset="1" stop-color="#65482d"/>
   </linearGradient>
+
+  <!-- 调频玻璃降低过亮的奶黄色 -->
 
   <linearGradient id="screenGlass" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#fff0c4"/>
-    <stop offset=".3" stop-color="#f3d49b"/>
-    <stop offset=".75" stop-color="#d1a66c"/>
-    <stop offset="1" stop-color="#a97845"/>
+    <stop offset="0" stop-color="#e6d5b2"/>
+    <stop offset=".3" stop-color="#cdb58d"/>
+    <stop offset=".75" stop-color="#a88b63"/>
+    <stop offset="1" stop-color="#806342"/>
   </linearGradient>
 
+  <!-- 扬声器织物：从浅米色调整为旧织物的灰褐色 -->
+
   <linearGradient id="speakerCloth" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#f0e1c5"/>
-    <stop offset=".5" stop-color="#d9c5a2"/>
-    <stop offset="1" stop-color="#a88d68"/>
+    <stop offset="0" stop-color="#c9b99c"/>
+    <stop offset=".5" stop-color="#a99779"/>
+    <stop offset="1" stop-color="#79684f"/>
   </linearGradient>
 
   <radialGradient id="radioGlow">
@@ -352,6 +358,46 @@ body.off .nb:focus-visible .lift {
     </feMerge>
   </filter>
 
+  <!-- 本子表面：非常轻的纸张颗粒，不覆盖原有图片细节 -->
+
+  <filter id="paperGrain"
+          x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence
+      type="fractalNoise"
+      baseFrequency=".72"
+      numOctaves="2"
+      seed="17"
+      result="noise"/>
+    <feColorMatrix
+      in="noise"
+      type="saturate"
+      values="0"
+      result="mono"/>
+    <feComponentTransfer in="mono">
+      <feFuncA type="table" tableValues="0 .12"/>
+    </feComponentTransfer>
+  </filter>
+
+  <!-- 收音机木质表面：低对比度、横向细木纹 -->
+
+  <filter id="woodGrain"
+          x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence
+      type="fractalNoise"
+      baseFrequency=".018 .24"
+      numOctaves="2"
+      seed="8"
+      result="grain"/>
+    <feColorMatrix
+      in="grain"
+      type="saturate"
+      values="0"
+      result="mono"/>
+    <feComponentTransfer in="mono">
+      <feFuncA type="table" tableValues="0 .13"/>
+    </feComponentTransfer>
+  </filter>
+
   <clipPath id="cYing">
     <polygon points="317,735 551,751 555,772 550,782 532,830 517,880 504,920 503,946 502,950 470,948 370,943 270,937 203,934 185,925 183,918 190,910 212,887 237,851 270,808"/>
     <polygon points="202,921 218,922 200,958 190,960"/>
@@ -365,12 +411,14 @@ body.off .nb:focus-visible .lift {
 </defs>
 
 <!-- 房间背景 -->
+
 <image href="photos/room-wide.jpg"
        x="0" y="0" width="2568" height="1606"/>
 
 <g transform="translate(560 260)">
 
 <!-- 影像笔记本 -->
+
 <a class="nb" href="photos.html"
    data-fade="#141414"
    aria-label="影像：收藏时光">
@@ -386,11 +434,21 @@ body.off .nb:focus-visible .lift {
     <g clip-path="url(#cYing)">
       <image href="photos/room.jpg"
              x="0" y="0" width="1448" height="1086"/>
+
+      <!-- 纸面细微颗粒 -->
+
+      <rect x="175" y="725"
+            width="730" height="260"
+            fill="#e8d9bd"
+            opacity=".28"
+            filter="url(#paperGrain)"
+            pointer-events="none"/>
     </g>
   </g>
 </a>
 
 <!-- 文字笔记本 -->
+
 <a class="nb" href="writing.html"
    data-fade="#2a2018"
    aria-label="文字：记录思考">
@@ -406,13 +464,22 @@ body.off .nb:focus-visible .lift {
     <g clip-path="url(#cWen)">
       <image href="photos/room.jpg"
              x="0" y="0" width="1448" height="1086"/>
+
+      <!-- 纸面细微颗粒 -->
+
+      <rect x="575" y="735"
+            width="340" height="250"
+            fill="#e8d9bd"
+            opacity=".28"
+            filter="url(#paperGrain)"
+            pointer-events="none"/>
     </g>
   </g>
 </a>
 
 <!-- =================================
      复古收音机
-     缩小约8%，保持原来的中心位置
+     保留原来的位置和 scale(.92)
 ================================= -->
 
 <g id="radio"
@@ -422,286 +489,258 @@ body.off .nb:focus-visible .lift {
    aria-label="打开 YAN 复古收音机"
    aria-pressed="false">
 
-<g class="radio-body">
+  <g class="radio-body">
 
-  <!-- 桌面投影 -->
-  <path d="M883 943 Q1040 956 1225 967
-           L1244 980 Q1050 971 897 960 Z"
-        fill="#160b06"
-        opacity=".68"
-        filter="url(#radioShadow)"/>
+    <!-- 桌面投影与底座 -->
 
-  <!-- 机身底部 -->
-  <path d="M893 899 L1218 912 L1227 937
-           L902 924 Z"
-        fill="#302016"
-        stroke="#1e110a"
-        stroke-width="3"/>
+    <ellipse cx="1060" cy="956" rx="178" ry="18"
+             fill="#160c07" opacity=".52" filter="url(#radioShadow)"/>
 
-  <!-- 支撑脚 -->
-  <path d="M914 917 L945 919 L947 949 L916 947 Z"
-        fill="url(#woodSide)"
-        stroke="#2a190f" stroke-width="2"/>
-  <path d="M1175 929 L1204 930 L1207 958 L1177 956 Z"
-        fill="url(#woodSide)"
-        stroke="#2a190f" stroke-width="2"/>
+    <path d="M884 905 Q884 897 894 898 L1210 912 Q1222 913 1225 924
+             L1230 940 Q1231 948 1221 947 L902 933 Q890 932 888 923 Z"
+          fill="#302016" stroke="#21140c" stroke-width="3"/>
 
-  <path d="M918 944 L946 946 L946 950 L918 949 Z"
-        fill="#1c1009"/>
-  <path d="M1178 953 L1206 955 L1206 960 L1178 958 Z"
-        fill="#1c1009"/>
+    <!-- 支撑脚 -->
 
-  <!-- 机身右侧厚度 -->
-  <path d="M1208 765 L1240 780 L1246 926
-           L1218 911 Z"
-        fill="url(#woodSide)"
-        stroke="#29180e"
-        stroke-width="3"/>
+    <path d="M914 925 L947 928 L947 950 Q930 954 914 948 Z"
+          fill="url(#woodSide)" stroke="#26180f" stroke-width="2"/>
+    <path d="M1178 937 L1209 939 L1211 959 Q1195 963 1179 957 Z"
+          fill="url(#woodSide)" stroke="#26180f" stroke-width="2"/>
+    <path d="M916 949 Q931 952 946 950 M1180 958 Q1195 960 1209 958"
+          fill="none" stroke="#b18a5b" stroke-opacity=".35" stroke-width="2"/>
 
-  <!-- 顶部木板 -->
-  <path d="M890 751 L1208 765 L1240 780
-           L915 766 Z"
-        fill="url(#woodTop)"
-        stroke="#57351f"
-        stroke-width="2"/>
+    <!-- 机身右侧厚度 -->
 
-  <!-- 顶部木纹 -->
-  <path d="M913 756 Q1050 762 1206 772"
-        fill="none"
-        stroke="#f0c58c"
-        stroke-opacity=".4"
-        stroke-width="2"/>
+    <path d="M1205 758 Q1214 758 1222 765 L1247 782 Q1252 786 1252 796
+             L1257 916 Q1257 927 1247 928 L1221 940 Q1228 930 1227 916
+             L1215 780 Z"
+          fill="url(#woodSide)" stroke="#29190f" stroke-width="3"/>
 
-  <path d="M936 760 Q1060 768 1188 775"
-        fill="none"
-        stroke="#56351d"
-        stroke-opacity=".3"
-        stroke-width="1"/>
+    <path d="M1231 786 Q1240 844 1243 911" fill="none"
+          stroke="#c0925d" stroke-opacity=".24" stroke-width="2"/>
 
-  <!-- 正面木质外壳 -->
-  <path d="M890 751 L1208 765 L1218 911
-           L899 899 Z"
-        fill="url(#woodMain)"
-        stroke="#bd9464"
-        stroke-width="2.5"/>
+    <!-- 顶部圆润木质箱体 -->
 
-  <!-- 外框倒角 -->
-  <path d="M898 759 L1201 773 L1209 904
-           L907 892 Z"
-        fill="none"
-        stroke="#e0b780"
-        stroke-opacity=".38"
-        stroke-width="2"/>
+    <path d="M884 770 Q884 754 900 751 L1199 764 Q1210 764 1222 773
+             L1247 790 Q1250 793 1242 796 L922 781 Q905 780 884 770 Z"
+          fill="url(#woodTop)" stroke="#50331e" stroke-width="2.5"/>
 
-  <!-- 木纹 -->
-  <g fill="none" stroke-linecap="round">
-    <path d="M904 769 Q1010 780 1197 786"
-          stroke="#f1c68e" stroke-opacity=".27" stroke-width="2"/>
-    <path d="M905 779 Q1040 788 1199 797"
-          stroke="#301b0f" stroke-opacity=".2" stroke-width="1.5"/>
-    <path d="M902 880 Q1050 889 1206 897"
-          stroke="#e3b57b" stroke-opacity=".22" stroke-width="2"/>
-    <path d="M908 886 Q1030 893 1199 902"
-          stroke="#2b170d" stroke-opacity=".28" stroke-width="1.5"/>
-    <path d="M1090 768 Q1110 778 1145 779"
-          stroke="#f2c78e" stroke-opacity=".3" stroke-width="1.5"/>
+    <path d="M900 759 Q1045 765 1200 778" fill="none"
+          stroke="#f2d3a0" stroke-opacity=".28" stroke-width="2.5"
+          stroke-linecap="round"/>
+
+    <path d="M928 771 Q1060 776 1189 786" fill="none"
+          stroke="#52351f" stroke-opacity=".25" stroke-width="1.5"/>
+
+    <!-- 正面圆角木质箱体 -->
+
+    <path d="M884 770 Q884 760 896 760 L1208 774 Q1218 775 1220 787
+             L1228 906 Q1229 919 1217 919 L899 904 Q887 903 887 891 Z"
+          fill="url(#woodMain)" stroke="#382317" stroke-width="4"/>
+
+    <path d="M896 772 Q898 768 906 769 L1203 782 Q1210 783 1211 792
+             L1219 898 Q1220 908 1211 908 L904 894 Q898 893 898 884 Z"
+          fill="none" stroke="#c3a078" stroke-opacity=".38" stroke-width="2"/>
+
+    <!-- 木纹：保留原有木纹，增加少量不规则纹理 -->
+
+    <g fill="none" stroke-linecap="round">
+
+      <path d="M904 778 Q1035 790 1198 795"
+            stroke="#f2cc94" stroke-opacity=".17" stroke-width="2"/>
+
+      <path d="M905 787 Q1045 798 1198 804"
+            stroke="#29180e" stroke-opacity=".18" stroke-width="1.5"/>
+
+      <path d="M904 883 Q1040 895 1208 901"
+            stroke="#e5bd88" stroke-opacity=".15" stroke-width="2"/>
+
+      <path d="M1090 779 Q1135 786 1170 789"
+            stroke="#f0cb96" stroke-opacity=".15" stroke-width="1.5"/>
+
+      <path d="M915 775 Q948 781 980 782"
+            stroke="#f0d2a6" stroke-opacity=".12" stroke-width="1"/>
+
+      <path d="M1038 786 Q1080 790 1118 790"
+            stroke="#332014" stroke-opacity=".2" stroke-width="1.2"/>
+
+      <path d="M1140 895 Q1172 899 1201 902"
+            stroke="#e8c99f" stroke-opacity=".12" stroke-width="1"/>
+
+      <path d="M897 813 Q900 834 900 855"
+            stroke="#e7c69a" stroke-opacity=".13" stroke-width="1.2"/>
+
+      <path d="M1212 800 Q1216 838 1218 872"
+            stroke="#e3bd8a" stroke-opacity=".13" stroke-width="1.2"/>
+
+    </g>
+
+    <!-- 木质表面细微旧漆纹理 -->
+
+    <g fill="none" stroke-linecap="round">
+
+      <path d="M907 799 l8 1 M919 800 l4 .5"
+            stroke="#ead0aa" stroke-opacity=".28" stroke-width="1.2"/>
+
+      <path d="M1199 813 l7 1 M1200 819 l4 .5"
+            stroke="#28190f" stroke-opacity=".3" stroke-width="1.4"/>
+
+      <path d="M902 876 l5 1 M904 880 l3 .5"
+            stroke="#e6c49a" stroke-opacity=".22" stroke-width="1.2"/>
+
+      <path d="M1208 889 l5 1"
+            stroke="#2b1a10" stroke-opacity=".28" stroke-width="1.4"/>
+
+    </g>
+
+    <!-- 内嵌正面面板 -->
+
+    <path d="M911 790 Q911 785 918 786 L1191 799 Q1198 800 1198 807
+             L1203 877 Q1204 884 1196 883 L918 870 Q913 870 913 863 Z"
+          fill="url(#faceWood)" stroke="#a98a64" stroke-width="2"/>
+
+    <path d="M920 793 L1188 806" fill="none"
+          stroke="#e2bd87" stroke-opacity=".28" stroke-width="1.5"/>
+
+    <!-- 扬声器：金属外框、凹陷与织物网面 -->
+
+    <path d="M925 800 Q925 795 931 795 L1035 800 Q1040 801 1040 807
+             L1044 864 Q1044 870 1038 869 L931 864 Q926 864 926 858 Z"
+          fill="#302016" stroke="url(#goldMetal)" stroke-width="3"/>
+
+    <path d="M931 803 L1034 808 L1038 860 L934 855 Z"
+          fill="#51402c" stroke="#291a10" stroke-width="2"/>
+
+    <path d="M935 807 L1030 811 L1034 855 L938 851 Z"
+          fill="url(#speakerCloth)"/>
+
+    <!-- 织物网面 -->
+
+    <g opacity=".42" stroke="#5f503b" stroke-width=".65" fill="none">
+      <path d="M934 805 L939 859 M942 805 L947 859 M950 806 L955 860
+               M958 806 L963 860 M966 807 L971 860 M974 807 L979 860
+               M982 807 L987 861 M990 808 L995 861 M998 808 L1003 862
+               M1006 809 L1011 862 M1014 809 L1019 862 M1022 810 L1027 862"/>
+
+      <path d="M930 814 L1040 819 M930 822 L1040 827 M931 830 L1041 835
+               M932 838 L1042 843 M933 846 L1043 851"/>
+    </g>
+
+    <path d="M951 813 Q982 806 1014 816 Q1025 830 1013 845 Q982 854 951 842 Z"
+          fill="none" stroke="#e8d5b4" stroke-opacity=".17" stroke-width="2"/>
+
+    <!-- 调频窗金属压框与玻璃 -->
+
+    <path d="M1051 798 Q1051 793 1058 794 L1180 800 Q1186 801 1186 808
+             L1189 851 Q1189 857 1182 856 L1057 850 Q1052 850 1052 844 Z"
+          fill="#25170e" stroke="url(#goldMetal)" stroke-width="3"/>
+
+    <path d="M1059 802 L1179 808 L1182 849 L1061 843 Z"
+          fill="url(#screenGlass)" stroke="#4a2e19" stroke-width="1.5"/>
+
+    <path d="M1063 820 Q1115 817 1179 827 L1181 848 L1063 842 Z"
+          fill="#5d4025" opacity=".22"/>
+
+    <path d="M1063 804 L1175 810 L1158 817 L1065 812 Z"
+          fill="#fff4d8" opacity=".28"/>
+
+    <ellipse class="radio-light" cx="1118" cy="823" rx="72" ry="29"
+             fill="url(#radioGlow)" opacity=".15"/>
+
+    <!-- 频率刻度与数字 -->
+
+    <g stroke="#51351e" stroke-width="1.2" opacity=".9">
+      <path d="M1070 810 L1070 820 M1081 811 L1081 817 M1092 812 L1092 821
+               M1103 812 L1103 818 M1114 813 L1114 822 M1125 813 L1125 819
+               M1136 814 L1136 823 M1147 814 L1147 820 M1158 815 L1158 824
+               M1169 815 L1169 821"/>
+    </g>
+
+    <g fill="#e5d1ad" font-size="8" font-family="serif">
+      <text x="1068" y="835">88</text>
+      <text x="1099" y="837">92</text>
+      <text x="1130" y="839">96</text>
+      <text x="1155" y="840">100</text>
+    </g>
+
+    <path class="radio-meter" d="M1120 807 L1125 807 L1122 827 Z"
+          fill="#6b351b" stroke="#e5cda4" stroke-opacity=".55"
+          stroke-width=".6" transform-origin="1122px 815px"/>
+
+    <!-- 铭牌、指示灯 -->
+
+    <text x="1118" y="865" text-anchor="middle" font-size="8"
+          letter-spacing="2" fill="#d4b98f">YAN RADIO</text>
+
+    <text x="930" y="883" font-size="8" letter-spacing="1.5"
+          fill="#cbb28c">STEREO</text>
+
+    <circle cx="1058" cy="868" r="5"
+            fill="#342115" stroke="#a98a61" stroke-width="1.2"/>
+
+    <circle class="radio-indicator" cx="1058" cy="868" r="2.8"
+            fill="#987247"/>
+
+    <!-- 两枚旧黄铜旋钮 -->
+
+    <ellipse cx="1101" cy="878" rx="19" ry="16"
+             fill="#28190f" opacity=".7"/>
+
+    <circle cx="1101" cy="873" r="15"
+            fill="#382519" stroke="#a98a60" stroke-width="2.2"/>
+
+    <circle cx="1101" cy="872" r="11.5"
+            fill="url(#goldMetal)" stroke="#684523" stroke-width="1.2"/>
+
+    <circle cx="1101" cy="872" r="7.5"
+            fill="none" stroke="#e3cfaa" stroke-opacity=".45" stroke-width="1"/>
+
+    <path d="M1101 862 L1101 870"
+          stroke="#493019" stroke-width="2.4" stroke-linecap="round"/>
+
+    <path d="M1095 865 Q1098 861 1102 862"
+          fill="none" stroke="#fff0c4" stroke-opacity=".42" stroke-width="1.2"/>
+
+    <ellipse cx="1155" cy="880" rx="19" ry="16"
+             fill="#28190f" opacity=".7"/>
+
+    <circle cx="1155" cy="875" r="15"
+            fill="#382519" stroke="#a98a60" stroke-width="2.2"/>
+
+    <circle cx="1155" cy="874" r="11.5"
+            fill="url(#goldMetal)" stroke="#684523" stroke-width="1.2"/>
+
+    <circle cx="1155" cy="874" r="7.5"
+            fill="none" stroke="#e3cfaa" stroke-opacity=".45" stroke-width="1"/>
+
+    <path d="M1155 864 L1155 872"
+          stroke="#493019" stroke-width="2.4" stroke-linecap="round"/>
+
+    <path d="M1149 867 Q1152 863 1156 864"
+          fill="none" stroke="#fff0c4" stroke-opacity=".42" stroke-width="1.2"/>
+
+    <g font-size="7" fill="#cdb38a"
+       text-anchor="middle" letter-spacing=".8">
+      <text x="1101" y="900">VOL</text>
+      <text x="1155" y="902">TUNE</text>
+    </g>
+
+    <path d="M908 906 Q1050 917 1208 921" fill="none"
+          stroke="#c2a078" stroke-opacity=".28" stroke-width="1.5"/>
+
   </g>
 
-  <!-- 正面内嵌面板 -->
-  <path d="M911 779 L1192 792 L1199 883
-           L917 872 Z"
-        fill="url(#faceWood)"
-        stroke="#c39a69"
-        stroke-width="2"/>
+  <!-- 点击热区：保持原样 -->
 
-  <!-- 内嵌面板高光 -->
-  <path d="M917 783 L1188 796"
-        stroke="#e4bd87"
-        stroke-opacity=".45"
-        stroke-width="1.5"/>
-
-  <!-- 扬声器外圈 -->
-  <path d="M925 794 L1035 799 L1041 861
-           L930 856 Z"
-        fill="#352318"
-        stroke="url(#goldMetal)"
-        stroke-width="2.5"/>
-
-  <!-- 扬声器内圈 -->
-  <path d="M930 798 L1030 803 L1036 856
-           L934 851 Z"
-        fill="#8e7655"
-        stroke="#3e2918"
-        stroke-width="2"/>
-
-  <!-- 扬声器织物 -->
-  <path d="M935 803 L1025 807 L1031 851
-           L939 847 Z"
-        fill="url(#speakerCloth)"/>
-
-  <!-- 织物编织纹理 -->
-  <g stroke="#947d5c" stroke-width=".9" opacity=".62">
-    <path d="M940 803 L945 849
-             M948 804 L953 849
-             M956 804 L961 850
-             M964 805 L969 850
-             M972 805 L977 850
-             M980 806 L985 850
-             M988 806 L993 851
-             M996 807 L1001 851
-             M1004 807 L1009 851
-             M1012 808 L1017 852
-             M1020 808 L1025 852"/>
-    <path d="M936 811 L1028 815
-             M937 819 L1029 823
-             M938 827 L1030 831
-             M938 835 L1030 839
-             M939 843 L1031 847"/>
-  </g>
-
-  <!-- 扬声器中心装饰 -->
-  <ellipse cx="983" cy="828" rx="28" ry="15"
-           fill="none" stroke="#a48b66"
-           stroke-opacity=".3" stroke-width="1"/>
-
-  <!-- 调频屏幕金属边框 -->
-  <path d="M1051 797 L1178 803 L1182 844
-           L1054 839 Z"
-        fill="#2d1b10"
-        stroke="url(#goldMetal)"
-        stroke-width="2.5"/>
-
-  <!-- 屏幕玻璃 -->
-  <path d="M1058 802 L1172 808 L1176 838
-           L1061 833 Z"
-        fill="url(#screenGlass)"/>
-
-  <!-- 屏幕发光 -->
-  <ellipse class="radio-light"
-           cx="1118" cy="820"
-           rx="85" ry="43"
-           fill="url(#radioGlow)"
-           opacity=".15"/>
-
-  <!-- 玻璃反光 -->
-  <path d="M1063 804 L1168 810 L1155 817
-           L1066 812 Z"
-        fill="#fff5d9"
-        opacity=".35"/>
-
-  <!-- 频率刻度 -->
-  <g stroke="#79532d" stroke-width="1.2" opacity=".85">
-    <path d="M1070 810 L1070 819
-             M1081 811 L1081 817
-             M1092 812 L1092 820
-             M1103 812 L1103 818
-             M1114 813 L1114 821
-             M1125 813 L1125 819
-             M1136 814 L1136 822
-             M1147 814 L1147 820
-             M1158 815 L1158 823"/>
-  </g>
-
-  <!-- 频率数字 -->
-  <g fill="#654322" font-size="8" font-family="serif">
-    <text x="1068" y="829">88</text>
-    <text x="1099" y="831">92</text>
-    <text x="1130" y="832">96</text>
-    <text x="1155" y="834">100</text>
-  </g>
-
-  <!-- 调频指针 -->
-  <path class="radio-meter"
-        d="M1120 806 L1124 806 L1122 824 Z"
-        fill="#8e4826"
-        transform-origin="1122px 815px"/>
-
-  <!-- 屏幕下方铭牌 -->
-  <text x="1117" y="854"
-        text-anchor="middle"
-        font-size="8"
-        letter-spacing="2"
-        fill="#e4c18d">YAN RADIO</text>
-
-  <!-- 左下角品牌 -->
-  <text x="930" y="881"
-        font-size="8"
-        letter-spacing="1.5"
-        fill="#d2b184">STEREO</text>
-
-  <!-- 指示灯 -->
-  <circle class="radio-indicator"
-          cx="1058" cy="864"
-          r="3"
-          fill="#987247"/>
-
-  <!-- 黄铜旋钮底座 -->
-  <circle cx="1101" cy="864" r="14"
-          fill="#332014"
-          stroke="#d8b27b"
-          stroke-width="2"/>
-
-  <circle cx="1101" cy="864" r="10.5"
-          fill="url(#goldMetal)"
-          stroke="#76502b"
-          stroke-width="1"/>
-
-  <circle cx="1101" cy="864" r="7"
-          fill="none"
-          stroke="#f8dfac"
-          stroke-opacity=".65"
-          stroke-width=".8"/>
-
-  <path d="M1101 857 L1101 863"
-        stroke="#654321"
-        stroke-width="2.2"
-        stroke-linecap="round"/>
-
-  <!-- 第二个旋钮 -->
-  <circle cx="1155" cy="866" r="14"
-          fill="#332014"
-          stroke="#d8b27b"
-          stroke-width="2"/>
-
-  <circle cx="1155" cy="866" r="10.5"
-          fill="url(#goldMetal)"
-          stroke="#76502b"
-          stroke-width="1"/>
-
-  <circle cx="1155" cy="866" r="7"
-          fill="none"
-          stroke="#f8dfac"
-          stroke-opacity=".65"
-          stroke-width=".8"/>
-
-  <path d="M1155 859 L1155 865"
-        stroke="#654321"
-        stroke-width="2.2"
-        stroke-linecap="round"/>
-
-  <!-- 旋钮文字 -->
-  <g font-size="7" fill="#e0bd8c" text-anchor="middle">
-    <text x="1101" y="886">VOL</text>
-    <text x="1155" y="888">TUNE</text>
-  </g>
-
-  <!-- 底部装饰线 -->
-  <path d="M908 896 L1207 908"
-        stroke="#e3b77f"
-        stroke-opacity=".45"
-        stroke-width="1.5"/>
-
-</g>
-
-<!-- 点击区域 -->
-<path d="M890 751 L1208 765 L1240 927 L914 914 Z"
-      fill="transparent"
-      stroke="transparent"
-      stroke-width="10"/>
+  <path d="M875 744 Q875 735 890 737 L1210 750 Q1230 751 1245 771
+           L1265 790 L1270 925 Q1270 941 1252 945 L900 930
+           Q878 928 878 907 Z"
+        fill="transparent" stroke="transparent" stroke-width="10"/>
 
 </g>
 
 <!-- 关灯暗色罩 -->
+
 <rect class="dim"
       x="-560" y="-260"
       width="2568" height="1606"
@@ -718,6 +757,7 @@ body.off .nb:focus-visible .lift {
          fill="url(#lampDim)"/>
 
 <!-- 吊灯 -->
+
 <g id="lamp"
    class="hint"
    role="button"

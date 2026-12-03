@@ -369,8 +369,11 @@
 </div>
 
 <!-- 加载原有照片数据和照片馆功能 -->
-<script src="script.js?v=9"></script>
-
+<script>
+  document.write(
+    '<script src="script.js?v=' + Date.now() + '"><\/script>'
+  );
+</script>
 <script>
 /* ================================
    音乐播放器入口
