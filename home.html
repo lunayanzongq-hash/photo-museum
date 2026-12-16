@@ -227,8 +227,33 @@ body.off .nb:focus-visible .lift {
   filter: url(#radioGlowFilter);
 }
 
+#radio.playing .led-spec {
+  opacity: .9;
+}
+
 #radio.playing .radio-meter {
   animation: meterMove 2s ease-in-out infinite alternate;
+}
+
+/* 播放时：刻度盘背光整片点亮 */
+
+.radio-dial-glass {
+  transition: filter .6s ease;
+}
+
+#radio.playing .radio-dial-glass {
+  filter: brightness(1.22) saturate(1.1);
+}
+
+/* 播放时：喇叭网面轻微振动 */
+
+.radio-cloth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#radio.playing .radio-cloth {
+  animation: speakerVibe .18s ease-in-out infinite alternate;
 }
 
 @keyframes radioGlow {
@@ -241,6 +266,11 @@ body.off .nb:focus-visible .lift {
   to { transform: translateX(20px); }
 }
 
+@keyframes speakerVibe {
+  from { transform: scale(1); }
+  to { transform: scale(1.012); }
+}
+
 @media (prefers-reduced-motion:reduce) {
   #stage,#fade,.dim,.dim-lamp,#backdrop,
   .nb .lift,#radio .radio-body {
@@ -250,10 +280,171 @@ body.off .nb:focus-visible .lift {
   #lamp.hint .ring,
   body.off #lamp .ring,
   #radio.playing .radio-light,
-  #radio.playing .radio-meter {
+  #radio.playing .radio-meter,
+  #radio.playing .radio-cloth {
     animation: none;
   }
 }
+
+
+/* December 16：隐藏在墙面纸签里的纪念角落 */
+
+.memory-overlay[hidden] {
+  display: none !important;
+}
+
+.memory-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(12,8,5,.58);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .65s ease, visibility .65s ease;
+}
+
+.memory-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.memory-card {
+  position: relative;
+  width: min(440px,100%);
+  padding: 48px 30px 38px;
+  text-align: center;
+  color: #ead9b9;
+  background: linear-gradient(
+    145deg,
+    rgba(66,45,29,.94),
+    rgba(27,18,12,.97)
+  );
+  border: 1px solid rgba(201,165,112,.28);
+  box-shadow: 0 24px 80px rgba(0,0,0,.42);
+  transform: translateY(12px);
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
+}
+
+.memory-overlay.open .memory-card {
+  transform: translateY(0);
+}
+
+.memory-card::before,
+.memory-card::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 34px;
+  height: 1px;
+  background: rgba(214,181,132,.48);
+  transform: translateX(-50%);
+}
+
+.memory-card::before {
+  top: 20px;
+}
+
+.memory-card::after {
+  bottom: 20px;
+}
+
+.memory-title {
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: .2em;
+  color: #f0dfbf;
+}
+
+.memory-date {
+  margin-top: 14px;
+  font-family: Georgia,serif;
+  font-size: .78rem;
+  letter-spacing: .12em;
+  color: rgba(224,198,158,.7);
+}
+
+.memory-divider {
+  width: 28px;
+  height: 1px;
+  margin: 28px auto;
+  background: rgba(214,181,132,.45);
+}
+
+.memory-copy {
+  font-size: .92rem;
+  line-height: 2.25;
+  letter-spacing: .08em;
+  color: rgba(241,226,196,.88);
+}
+
+.memory-signature {
+  margin-top: 27px;
+  font-family: Georgia,serif;
+  font-size: .78rem;
+  font-style: italic;
+  letter-spacing: .12em;
+  color: rgba(214,181,132,.68);
+}
+
+.memory-close {
+  display: block;
+  margin: 28px auto 0;
+  padding: 8px 18px;
+  border: 1px solid rgba(214,181,132,.28);
+  background: transparent;
+  color: rgba(241,226,196,.72);
+  font: inherit;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  cursor: pointer;
+  transition: background .25s,color .25s,border-color .25s;
+}
+
+.memory-close:hover,
+.memory-close:focus-visible {
+  color: #f4e7ce;
+  border-color: rgba(214,181,132,.65);
+  background: rgba(214,181,132,.08);
+  outline: none;
+}
+
+/* 纸签入口：默认完全隐形 */
+
+#memoryTag {
+  cursor: pointer;
+  outline: none;
+}
+
+#memoryTag .tag-focus {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  transition: fill .25s,stroke .25s;
+}
+
+#memoryTag:hover .tag-focus,
+#memoryTag:focus-visible .tag-focus {
+  fill: rgba(238,207,158,.07);
+  stroke: rgba(238,207,158,.42);
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .memory-overlay,
+  .memory-card,
+  .memory-close,
+  #memoryTag .tag-focus {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 
@@ -346,6 +537,18 @@ body.off .nb:focus-visible .lift {
     <stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
   </radialGradient>
 
+  <radialGradient id="radioShadow">
+    <stop offset="0" stop-color="#160c07" stop-opacity=".52"/>
+    <stop offset="1" stop-color="#160c07" stop-opacity="0"/>
+  </radialGradient>
+
+  <!-- 扬声器凹陷晕影：四周暗、中间亮，制造布面往里凹的立体感 -->
+
+  <radialGradient id="clothVignette">
+    <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#1a1008" stop-opacity=".55"/>
+  </radialGradient>
+
   <filter id="radioShadow" x="-40%" y="-40%" width="180%" height="200%">
     <feGaussianBlur stdDeviation="8"/>
   </filter>
@@ -394,9 +597,18 @@ body.off .nb:focus-visible .lift {
       values="0"
       result="mono"/>
     <feComponentTransfer in="mono">
-      <feFuncA type="table" tableValues="0 .13"/>
+      <feFuncA type="table" tableValues="0 .18"/>
     </feComponentTransfer>
   </filter>
+
+  <!-- 扬声器织物编织纹理 -->
+
+  <pattern id="clothWeave" width="5" height="5"
+           patternUnits="userSpaceOnUse"
+           patternTransform="rotate(45)">
+    <circle cx="1.2" cy="1.2" r="1" fill="#5f503b" opacity=".5"/>
+    <circle cx="3.7" cy="3.7" r="1" fill="#5f503b" opacity=".5"/>
+  </pattern>
 
   <clipPath id="cYing">
     <polygon points="317,735 551,751 555,772 550,782 532,830 517,880 504,920 503,946 502,950 470,948 370,943 270,937 203,934 185,925 183,918 190,910 212,887 237,851 270,808"/>
@@ -406,6 +618,33 @@ body.off .nb:focus-visible .lift {
   <clipPath id="cWen">
     <polygon points="618,747 845,750 855,757 861,782 872,832 887,890 894,918 892,945 887,949 780,948 680,946 597,944 587,942 586,930 597,880 607,813 616,753"/>
     <polygon points="608,930 622,930 618,973 606,977"/>
+  </clipPath>
+
+  <!-- 收音机正面/顶面/侧面的裁剪区，用于贴合木纹纹理 -->
+
+  <clipPath id="radioFrontClip">
+    <path d="M884 770 Q884 760 896 760 L1208 774 Q1218 775 1220 787
+             L1228 906 Q1229 919 1217 919 L899 904 Q887 903 887 891 Z"/>
+  </clipPath>
+
+  <clipPath id="radioTopClip">
+    <path d="M884 770 Q884 754 900 751 L1199 764 Q1210 764 1222 773
+             L1247 790 Q1250 793 1242 796 L922 781 Q905 780 884 770 Z"/>
+  </clipPath>
+
+  <clipPath id="radioSideClip">
+    <path d="M1205 758 Q1214 758 1222 765 L1247 782 Q1252 786 1252 796
+             L1257 916 Q1257 927 1247 928 L1221 940 Q1228 930 1227 916
+             L1215 780 Z"/>
+  </clipPath>
+
+  <!-- 旋钮顶面裁剪，用于拉丝细线 -->
+
+  <clipPath id="knob1Clip">
+    <circle cx="1101" cy="872" r="11.5"/>
+  </clipPath>
+  <clipPath id="knob2Clip">
+    <circle cx="1155" cy="874" r="11.5"/>
   </clipPath>
 
 </defs>
@@ -479,7 +718,6 @@ body.off .nb:focus-visible .lift {
 
 <!-- =================================
      复古收音机
-     保留原来的位置和 scale(.92)
 ================================= -->
 
 <g id="radio"
@@ -491,8 +729,10 @@ body.off .nb:focus-visible .lift {
 
   <g class="radio-body">
 
-    <!-- 桌面投影与底座 -->
+    <!-- 桌面接触阴影：紧贴底部的深色小影 + 外围软影 -->
 
+    <ellipse cx="1056" cy="946" rx="150" ry="7"
+             fill="#0d0603" opacity=".7" filter="url(#radioShadow)"/>
     <ellipse cx="1060" cy="956" rx="178" ry="18"
              fill="#160c07" opacity=".52" filter="url(#radioShadow)"/>
 
@@ -516,6 +756,13 @@ body.off .nb:focus-visible .lift {
              L1215 780 Z"
           fill="url(#woodSide)" stroke="#29190f" stroke-width="3"/>
 
+    <!-- 侧板木纹 -->
+
+    <rect x="1200" y="755" width="60" height="190"
+          clip-path="url(#radioSideClip)"
+          filter="url(#woodGrain)"
+          pointer-events="none"/>
+
     <path d="M1231 786 Q1240 844 1243 911" fill="none"
           stroke="#c0925d" stroke-opacity=".24" stroke-width="2"/>
 
@@ -524,6 +771,13 @@ body.off .nb:focus-visible .lift {
     <path d="M884 770 Q884 754 900 751 L1199 764 Q1210 764 1222 773
              L1247 790 Q1250 793 1242 796 L922 781 Q905 780 884 770 Z"
           fill="url(#woodTop)" stroke="#50331e" stroke-width="2.5"/>
+
+    <!-- 顶面木纹 -->
+
+    <rect x="880" y="748" width="375" height="52"
+          clip-path="url(#radioTopClip)"
+          filter="url(#woodGrain)"
+          pointer-events="none"/>
 
     <path d="M900 759 Q1045 765 1200 778" fill="none"
           stroke="#f2d3a0" stroke-opacity=".28" stroke-width="2.5"
@@ -538,11 +792,18 @@ body.off .nb:focus-visible .lift {
              L1228 906 Q1229 919 1217 919 L899 904 Q887 903 887 891 Z"
           fill="url(#woodMain)" stroke="#382317" stroke-width="4"/>
 
+    <!-- 正面木纹：应用真实噪声纹理 -->
+
+    <rect x="880" y="755" width="360" height="170"
+          clip-path="url(#radioFrontClip)"
+          filter="url(#woodGrain)"
+          pointer-events="none"/>
+
     <path d="M896 772 Q898 768 906 769 L1203 782 Q1210 783 1211 792
              L1219 898 Q1220 908 1211 908 L904 894 Q898 893 898 884 Z"
           fill="none" stroke="#c3a078" stroke-opacity=".38" stroke-width="2"/>
 
-    <!-- 木纹：保留原有木纹，增加少量不规则纹理 -->
+    <!-- 木纹：保留原有高光/暗线，增加少量不规则纹理 -->
 
     <g fill="none" stroke-linecap="round">
 
@@ -611,19 +872,15 @@ body.off .nb:focus-visible .lift {
     <path d="M931 803 L1034 808 L1038 860 L934 855 Z"
           fill="#51402c" stroke="#291a10" stroke-width="2"/>
 
-    <path d="M935 807 L1030 811 L1034 855 L938 851 Z"
-          fill="url(#speakerCloth)"/>
+    <!-- 织物网面：编织纹理 + 凹陷晕影，播放时轻微振动 -->
 
-    <!-- 织物网面 -->
-
-    <g opacity=".42" stroke="#5f503b" stroke-width=".65" fill="none">
-      <path d="M934 805 L939 859 M942 805 L947 859 M950 806 L955 860
-               M958 806 L963 860 M966 807 L971 860 M974 807 L979 860
-               M982 807 L987 861 M990 808 L995 861 M998 808 L1003 862
-               M1006 809 L1011 862 M1014 809 L1019 862 M1022 810 L1027 862"/>
-
-      <path d="M930 814 L1040 819 M930 822 L1040 827 M931 830 L1041 835
-               M932 838 L1042 843 M933 846 L1043 851"/>
+    <g class="radio-cloth">
+      <path d="M935 807 L1030 811 L1034 855 L938 851 Z"
+            fill="url(#speakerCloth)"/>
+      <path d="M935 807 L1030 811 L1034 855 L938 851 Z"
+            fill="url(#clothWeave)"/>
+      <path d="M935 807 L1030 811 L1034 855 L938 851 Z"
+            fill="url(#clothVignette)"/>
     </g>
 
     <path d="M951 813 Q982 806 1014 816 Q1025 830 1013 845 Q982 854 951 842 Z"
@@ -635,7 +892,8 @@ body.off .nb:focus-visible .lift {
              L1189 851 Q1189 857 1182 856 L1057 850 Q1052 850 1052 844 Z"
           fill="#25170e" stroke="url(#goldMetal)" stroke-width="3"/>
 
-    <path d="M1059 802 L1179 808 L1182 849 L1061 843 Z"
+    <path class="radio-dial-glass"
+          d="M1059 802 L1179 808 L1182 849 L1061 843 Z"
           fill="url(#screenGlass)" stroke="#4a2e19" stroke-width="1.5"/>
 
     <path d="M1063 820 Q1115 817 1179 827 L1181 848 L1063 842 Z"
@@ -643,6 +901,11 @@ body.off .nb:focus-visible .lift {
 
     <path d="M1063 804 L1175 810 L1158 817 L1065 812 Z"
           fill="#fff4d8" opacity=".28"/>
+
+    <!-- 斜向玻璃反光条 -->
+
+    <path d="M1150 803 L1172 804 L1120 848 L1100 847 Z"
+          fill="#ffffff" opacity=".1" pointer-events="none"/>
 
     <ellipse class="radio-light" cx="1118" cy="823" rx="72" ry="29"
              fill="url(#radioGlow)" opacity=".15"/>
@@ -681,6 +944,12 @@ body.off .nb:focus-visible .lift {
     <circle class="radio-indicator" cx="1058" cy="868" r="2.8"
             fill="#987247"/>
 
+    <!-- LED 镜面高光点 -->
+
+    <circle class="led-spec" cx="1056.8" cy="866.8" r=".8"
+            fill="#fff" opacity="0" pointer-events="none"
+            style="transition: opacity .4s ease"/>
+
     <!-- 两枚旧黄铜旋钮 -->
 
     <ellipse cx="1101" cy="878" rx="19" ry="16"
@@ -692,11 +961,22 @@ body.off .nb:focus-visible .lift {
     <circle cx="1101" cy="872" r="11.5"
             fill="url(#goldMetal)" stroke="#684523" stroke-width="1.2"/>
 
+    <!-- 拉丝/滚花细线 -->
+
+    <circle cx="1101" cy="872" r="10" fill="none"
+            stroke="#000" stroke-opacity=".12" stroke-width="5"
+            stroke-dasharray=".7 1.6"
+            clip-path="url(#knob1Clip)" pointer-events="none"/>
+
     <circle cx="1101" cy="872" r="7.5"
             fill="none" stroke="#e3cfaa" stroke-opacity=".45" stroke-width="1"/>
 
-    <path d="M1101 862 L1101 870"
-          stroke="#493019" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- 指示线凹槽：暗槽 + 亮线 -->
+
+    <path d="M1101 861.5 L1101 870"
+          stroke="#241507" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M1101 862.5 L1101 869.5"
+          stroke="#493019" stroke-width="2" stroke-linecap="round"/>
 
     <path d="M1095 865 Q1098 861 1102 862"
           fill="none" stroke="#fff0c4" stroke-opacity=".42" stroke-width="1.2"/>
@@ -710,11 +990,18 @@ body.off .nb:focus-visible .lift {
     <circle cx="1155" cy="874" r="11.5"
             fill="url(#goldMetal)" stroke="#684523" stroke-width="1.2"/>
 
+    <circle cx="1155" cy="874" r="10" fill="none"
+            stroke="#000" stroke-opacity=".12" stroke-width="5"
+            stroke-dasharray=".7 1.6"
+            clip-path="url(#knob2Clip)" pointer-events="none"/>
+
     <circle cx="1155" cy="874" r="7.5"
             fill="none" stroke="#e3cfaa" stroke-opacity=".45" stroke-width="1"/>
 
-    <path d="M1155 864 L1155 872"
-          stroke="#493019" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M1155 863.5 L1155 872"
+          stroke="#241507" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M1155 864.5 L1155 871.5"
+          stroke="#493019" stroke-width="2" stroke-linecap="round"/>
 
     <path d="M1149 867 Q1152 863 1156 864"
           fill="none" stroke="#fff0c4" stroke-opacity=".42" stroke-width="1.2"/>
@@ -791,10 +1078,76 @@ body.off .nb:focus-visible .lift {
 </g>
 
 </g>
+
+<!-- December 16：墙面纸签入口 -->
+
+<g id="memoryTag"
+   role="button"
+   tabindex="0"
+   aria-label="December 16"
+   aria-haspopup="dialog"
+   aria-controls="memoryOverlay"
+   aria-expanded="false">
+
+  <rect x="1524" y="282"
+        width="62" height="132"
+        rx="2"
+        fill="transparent"
+        pointer-events="all"/>
+
+  <rect class="tag-focus"
+        x="1524" y="282"
+        width="62" height="132"
+        rx="2"
+        pointer-events="none"/>
+
+</g>
+
 </svg>
 </div>
 
 <div id="fade"></div>
+
+<section id="memoryOverlay"
+         class="memory-overlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="memoryTitle"
+         aria-describedby="memoryCopy"
+         aria-hidden="true"
+         hidden>
+
+  <div class="memory-card">
+
+    <h2 id="memoryTitle" class="memory-title">
+      December 16
+    </h2>
+
+    <p class="memory-date">
+      2025.12.16 — 2026.12.16
+    </p>
+
+    <div class="memory-divider"></div>
+
+    <p id="memoryCopy" class="memory-copy">
+      从这一天开始<br>
+      时间有了另一种计量方式<br>
+      春夏秋冬<br>
+      一直在
+    </p>
+
+    <p class="memory-signature">
+      still, quietly.
+    </p>
+
+    <button type="button"
+            class="memory-close"
+            id="memoryClose">
+      回到房间
+    </button>
+
+  </div>
+</section>
 
 <div id="hint">
 点吊灯开关灯 · 点笔记本翻开 · 点收音机听音乐
@@ -809,6 +1162,10 @@ body.off .nb:focus-visible .lift {
   var lamp = document.getElementById('lamp');
   var lampTip = document.getElementById('lampTip');
   var hintEl = document.getElementById('hint');
+
+  var memoryTag = document.getElementById('memoryTag');
+  var memoryOverlay = document.getElementById('memoryOverlay');
+  var memoryClose = document.getElementById('memoryClose');
 
   var reduce = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
@@ -984,6 +1341,89 @@ body.off .nb:focus-visible .lift {
       e.preventDefault();
       openPlayer();
 
+    }
+
+  });
+
+  /* December 16：纪念角落 */
+
+  function openMemory() {
+
+    if (!memoryOverlay.hidden) return;
+
+    memoryTag.setAttribute('aria-expanded', 'true');
+
+    memoryOverlay.hidden = false;
+    memoryOverlay.setAttribute('aria-hidden', 'false');
+
+    requestAnimationFrame(function() {
+      memoryOverlay.classList.add('open');
+      memoryClose.focus();
+    });
+  }
+
+  function closeMemory() {
+
+    if (memoryOverlay.hidden) return;
+
+    memoryTag.setAttribute('aria-expanded', 'false');
+
+    memoryOverlay.classList.remove('open');
+    memoryOverlay.setAttribute('aria-hidden', 'true');
+
+    if (reduce) {
+
+      memoryOverlay.hidden = true;
+      memoryTag.focus();
+
+    } else {
+
+      setTimeout(function() {
+
+        if (!memoryOverlay.classList.contains('open')) {
+          memoryOverlay.hidden = true;
+          memoryTag.focus();
+        }
+
+      }, 650);
+    }
+  }
+
+  /* 点击纸签打开 */
+
+  memoryTag.addEventListener('click', openMemory);
+
+  /* 键盘也可以打开 */
+
+  memoryTag.addEventListener('keydown', function(e) {
+
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openMemory();
+    }
+
+  });
+
+  /* 关闭按钮 */
+
+  memoryClose.addEventListener('click', closeMemory);
+
+  /* 点击内容以外的区域关闭 */
+
+  memoryOverlay.addEventListener('click', function(e) {
+
+    if (e.target === memoryOverlay) {
+      closeMemory();
+    }
+
+  });
+
+  /* ESC 关闭 */
+
+  document.addEventListener('keydown', function(e) {
+
+    if (e.key === 'Escape' && !memoryOverlay.hidden) {
+      closeMemory();
     }
 
   });
