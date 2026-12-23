@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YAN——看见世界</title>
   <link rel="stylesheet" href="style.css?v=35">
+<style>
+  /* 随机明信片初始化期间，隐藏照片墙和导航 */
+  body:has(#photo-intro[hidden]:not(.leaving)) {
+    background: #111111;
+  }
+
+  body:has(#photo-intro[hidden]:not(.leaving)) #top-bar,
+  body:has(#photo-intro[hidden]:not(.leaving)) #gallery {
+    visibility: hidden;
+  }
+</style>
 </head>
 
 <body>
@@ -41,7 +52,7 @@
         class="music-page-btn"
         type="button"
         aria-label="音乐播放器"
-      >♫</button>
+      >🎵</button>
 
       <div class="room-switcher">
 

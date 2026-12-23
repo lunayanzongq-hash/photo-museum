@@ -1,622 +1,1079 @@
-﻿
-<!DOCTYPE html>
-<html lang="zh">
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YAN——理解世界</title>
 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont/style.css">
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper-bg: #E9DCC5;
+      --paper-border: rgba(126, 99, 59, 0.25);
+
+      --ink: #51422F;
+      --ink-title: #493625;
+      --ink-muted: #806D53;
+      --ink-date: #8A765B;
+      --ink-excerpt: #62513C;
+
+      --music-blue: #6D91B3;
+      --timeline-line: rgba(126, 99, 59, 0.28);
+      --timeline-dot: #A58A64;
+
+      --hover-amber: #855426;
+      --hover-gold: #B98245;
+      --hover-paper: rgba(190, 143, 78, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
 
     body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+
       display: flex;
       flex-direction: column;
-      background-image: url('photos/bg.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: #222;
-      font-family: sans-serif;
-      min-height: 100vh;
-      transition: background 0.6s ease;
+      position: relative;
+      isolation: isolate;
+
+      background: var(--paper-bg);
+      color: var(--ink);
+
+      font-family:
+        "LXGW WenKai Screen",
+        "霞鹜文楷屏幕阅读版",
+        "KaiTi",
+        "STKaiti",
+        serif;
+
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
     }
 
-    #art-body p {
-      text-indent: 2em;
-      margin: 0 0 1.4em;
+    /* =================================
+       背景与自然暖光
+    ================================= */
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+
+      background:
+        radial-gradient(
+          ellipse 78% 76% at 12% 0%,
+          rgba(255, 252, 239, 0.88) 0%,
+          rgba(255, 248, 226, 0.72) 22%,
+          rgba(255, 241, 211, 0.38) 48%,
+          rgba(255, 235, 198, 0.12) 72%,
+          transparent 100%
+        ),
+        linear-gradient(
+          128deg,
+          rgba(255, 251, 237, 0.48) 0%,
+          rgba(255, 248, 228, 0.35) 19%,
+          rgba(255, 243, 215, 0.22) 37%,
+          rgba(255, 239, 208, 0.08) 52%,
+          transparent 70%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(255, 247, 225, 0.12) 0%,
+          rgba(233, 216, 187, 0.02) 48%,
+          rgba(174, 139, 91, 0.09) 100%
+        );
     }
 
-    #art-body p.qa-line {
-      margin-top: 1.2em;
+    button {
+      font-family: inherit;
+      cursor: pointer;
     }
 
-    body.reading {
-      background-image: none;
-      background-color: #f5ecd4;
+    button:focus-visible {
+      outline: 2px solid var(--hover-gold);
+      outline-offset: 4px;
     }
 
-    .font-btns {
-      display: none;
-      gap: 6px;
-      margin-left: 8px;
+    ::selection {
+      background: rgba(190, 158, 103, 0.28);
+      color: var(--ink-title);
     }
 
-    body.reading .font-btns {
-      display: flex;
-    }
+    /* =================================
+       顶部导航
+       独立于页面滚动区域
+    ================================= */
 
     #top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 150;
+      position: relative;
+      z-index: 100;
+
+      flex-shrink: 0;
+
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 14px 16px;
-      background: rgba(20,20,20,0.7);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      transition: background 0.6s ease;
-    }
+      justify-content: space-between;
 
-    body.reading #top-bar {
-      background: rgba(160,140,90,0.5);
-    }
+      min-height: 64px;
+      padding: 12px 32px;
+      gap: 20px;
 
-    #toggle-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1.2rem;
-      color: #e0dcd4;
-      flex-shrink: 0;
-    }
-
-    #toggle-btn:hover {
-      color: #c9773f;
+      background: transparent;
     }
 
     #brand-name {
-      font-size: 0.95rem;
-      color: #e0dcd4;
-      letter-spacing: 0.08em;
+      color: var(--ink-title);
+      font-size: 18px;
+      letter-spacing: 1px;
       white-space: nowrap;
     }
 
-    /* 顶部音乐按钮 */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* 音乐入口 */
+
     #music-btn {
-      margin-left: auto;
-      padding: 4px 8px;
       border: none;
-      border-radius: 6px;
-      background: none;
-      color: #e0dcd4;
-      font-size: 1.25rem;
+      background: transparent;
+      color: var(--music-blue);
+
+      font-size: 22px;
       line-height: 1;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: color .2s, background .2s;
+
+      padding: 6px;
+
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
     }
 
     #music-btn:hover {
-      color: #c9773f;
-      background: rgba(201,119,63,0.15);
+      opacity: 0.75;
+      transform: translateY(-1px);
     }
 
-    /* 选择房间按钮 */
+    /* 房间入口 */
+
     #room-select-wrap {
       position: relative;
-      flex-shrink: 0;
     }
 
     #room-select-btn {
       display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border: none;
-      border-radius: 6px;
-      background: none;
-      color: #e0dcd4;
-      font-family: inherit;
-      font-size: 0.85rem;
-      cursor: pointer;
+      gap: 8px;
+
+      border: 1px solid var(--paper-border);
+      border-radius: 5px;
+
+      padding: 7px 12px;
+
+      background: transparent;
+      color: var(--ink);
+
+      font-size: 14px;
       white-space: nowrap;
-      transition: color .2s, background .2s;
+
+      transition: background 0.2s ease;
     }
 
     #room-select-btn:hover,
-    #room-select-btn.active {
-      color: #c9773f;
-      background: rgba(201,119,63,0.15);
-    }
-
-    #room-select-btn .door-icon {
-      font-size: 1.25rem;
-      line-height: 1;
-    }
-
-    #room-select-btn .arrow {
-      font-size: 0.7rem;
-      transition: transform .2s;
-    }
-
-    #room-select-btn.active .arrow {
-      transform: rotate(180deg);
+    #room-select-btn[aria-expanded="true"] {
+      background: rgba(255, 249, 235, 0.35);
     }
 
     #room-menu {
       position: absolute;
-      top: calc(100% + 10px);
       right: 0;
-      width: 150px;
-      padding: 6px;
-      border: 1px solid rgba(207,165,111,.35);
-      border-radius: 9px;
-      background: rgba(39,29,22,.96);
-      box-shadow: 0 8px 25px rgba(0,0,0,.35);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(-6px);
-      transition: opacity .2s, transform .2s, visibility .2s;
-      z-index: 300;
+      top: calc(100% + 10px);
+
+      min-width: 110px;
+      padding: 5px;
+
+      border: 1px solid var(--paper-border);
+      border-radius: 6px;
+
+      background: #F0E4CE;
+      box-shadow: 0 6px 20px rgba(91, 66, 36, 0.12);
+
+      display: none;
     }
 
     #room-menu.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0);
+      display: block;
     }
 
     .room-option {
-      display: flex;
-      align-items: center;
-      gap: 9px;
+      display: block;
       width: 100%;
-      padding: 10px 11px;
+
       border: none;
-      border-radius: 6px;
+      border-radius: 3px;
       background: transparent;
-      color: #e0dcd4;
-      font-family: inherit;
-      font-size: 0.85rem;
+
+      padding: 10px 14px;
+
+      color: var(--ink);
+      font-size: 14px;
       text-align: left;
-      cursor: pointer;
-      transition: background .2s, color .2s;
+      white-space: nowrap;
     }
 
     .room-option:hover {
-      color: #e8bd88;
-      background: rgba(201,119,63,0.18);
+      background: var(--hover-paper);
+      color: var(--hover-amber);
+    }
+
+    /* 字号调节 */
+
+    .font-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .font-btn {
-      background: none;
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #e0dcd4;
-      cursor: pointer;
-      border-radius: 4px;
-      width: 28px;
-      height: 24px;
-      font-size: 0.75rem;
-      line-height: 1;
+      border: none;
+      background: transparent;
+
+      color: var(--ink-muted);
+      font-size: 15px;
+
+      padding: 5px;
     }
 
     .font-btn:hover {
-      background: rgba(201,119,63,0.2);
-      color: #c9773f;
+      color: var(--hover-amber);
     }
 
-    #main-wrap {
-      display: flex;
-      flex: 1;
-    }
+    /* =================================
+       独立滚动区域
+       目录和正文共用
+    ================================= */
 
-    #sidebar {
-      width: 0;
+    #scroll-area {
+      position: relative;
+
+      flex: 1 1 0;
+      min-height: 0;
       min-width: 0;
-      background: rgba(20,20,20,0.7);
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 12px;
-      position: sticky;
-      top: 53px;
-      height: calc(100vh - 53px);
-      overflow: hidden;
-      transition: width .3s ease, padding .3s ease, background 0.6s ease;
-      border-right: 1px solid rgba(255,255,255,0.08);
-    }
+      width: 100%;
 
-    #sidebar.open {
-      width: 220px;
-      min-width: 220px;
-      padding: 20px 16px;
       overflow-y: auto;
+      overflow-x: hidden;
+
+      overscroll-behavior-y: contain;
+
+      scrollbar-width: thin;
+      scrollbar-color:
+        rgba(126, 99, 59, 0.25)
+        transparent;
     }
 
-    body.reading #sidebar {
-      background: rgba(160,140,90,0.5);
+    #scroll-area::-webkit-scrollbar {
+      width: 6px;
     }
 
-    #back-btn {
-      font-size: 0.8rem;
-      color: #e0dcd4;
-      text-decoration: none;
+    #scroll-area::-webkit-scrollbar-track {
+      background: transparent;
     }
 
-    #back-btn:hover {
-      color: #c9773f;
+    #scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(126, 99, 59, 0.25);
+      border-radius: 6px;
     }
 
-    #article-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-
-
-
-
-
-
-
-
-        .nav-item {
-  font-size: 0.85rem;
-  color: #e0dcd4;
-  cursor: pointer;
-  padding: 6px 8px;
-  border-radius: 4px;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
-.nav-item:hover {
-  background: rgba(201,119,63,0.18);
-  color: #e8bd88;
-}
-
-.nav-item.active {
-  background: rgba(201,119,63,0.22);
-  color: #e8bd88;
-  font-weight: 600;
-}
-
-/* 阅读模式：侧边栏目录使用深色文字 */
-body.reading .nav-item {
-  color: #4a4030;
-}
-
-body.reading .nav-item:hover {
-  color: #8a4825;
-}
-
-body.reading .nav-item.active {
-  color: #793d20;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    /* =================================
+       笔记本整体
+    ================================= */
 
     #content {
-      flex: 1;
-      padding: 48px;
-      margin: 24px auto;
-      border-radius: 12px;
-      max-width: 760px;
-      width: 100%;
-      background: linear-gradient(
-        180deg,
-        rgba(255,253,248,0.95) 0%,
-        rgba(255,253,248,0.85) 100%
-      );
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-      border: 1px solid rgba(255,255,255,0.3);
       position: relative;
-      transition: background 0.6s ease;
+
+      width: calc(100% - 100px);
+      max-width: 1320px;
+
+      margin: 36px auto 72px;
+
+      font-size: 18px;
     }
 
-    body.reading #content {
-      background: rgba(250,240,210,0.4);
-      box-shadow: none;
-      border: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      max-width: 860px;
-      padding: 48px 56px;
+    #notebook {
+      position: relative;
+
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+      min-height: 680px;
+
+      border: 1px solid rgba(143, 112, 71, 0.32);
+      border-radius: 8px 12px 12px 8px;
+
+      background: #EFE2C9;
+
+      box-shadow:
+        0 3px 0 #D8C5A3,
+        0 5px 0 #E7D5B5,
+        0 7px 0 #CDB995,
+        0 10px 0 #DCC9A8,
+        0 12px 0 #BCA583,
+        0 22px 42px rgba(99, 73, 39, 0.15);
     }
+
+    /* 书脊 */
+
+    #notebook::before {
+      content: "";
+
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+
+      width: 1px;
+
+      background: rgba(130, 99, 59, 0.32);
+
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* 中缝阴影 */
+
+    #notebook::after {
+      content: "";
+
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+
+      width: 70px;
+      transform: translateX(-50%);
+
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(115, 85, 47, 0.035) 25%,
+        rgba(115, 85, 47, 0.11) 47%,
+        rgba(115, 85, 47, 0.14) 50%,
+        rgba(115, 85, 47, 0.07) 57%,
+        transparent 100%
+      );
+
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* =================================
+       左侧目录纸张
+    ================================= */
 
     #list {
-      display: flex;
-      flex-direction: column;
-      font-size: 15px;
       position: relative;
-      padding-left: 32px;
+
+      min-width: 0;
+      min-height: 680px;
+
+      padding: 48px 52px 65px 44px;
+
+      border-radius: 8px 0 0 8px;
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255, 252, 239, 0.38),
+          rgba(255, 248, 227, 0.13) 85%,
+          rgba(154, 117, 67, 0.04)
+        );
     }
 
-    #list::before {
-      content: "";
-      position: absolute;
-      top: 8px;
-      bottom: 8px;
-      left: 10px;
-      width: 2px;
-      background: rgba(160,140,90,0.3);
+    .list-heading {
+      padding: 0 0 22px 20px;
+      margin-bottom: 20px;
+
+      border-bottom: 1px solid
+        rgba(126, 99, 59, 0.17);
     }
 
-    .item {
+    .list-heading h1 {
+      color: var(--ink-title);
+      font-size: 1.35em;
+      font-weight: 400;
+      letter-spacing: 4px;
+    }
+
+    .list-heading p {
+      margin-top: 10px;
+
+      color: var(--ink-muted);
+      font-size: 0.78em;
+      letter-spacing: 1px;
+    }
+
+    #list-items {
       position: relative;
-      border-bottom: none;
-      padding-bottom: 32px;
-      cursor: pointer;
     }
 
-    .item:last-child {
-      padding-bottom: 0;
-    }
-
-    .item::before {
+    #list-items::before {
       content: "";
+
       position: absolute;
-      left: -26px;
-      top: 5px;
-      width: 10px;
-      height: 10px;
+      left: 7px;
+      top: 24px;
+      bottom: 24px;
+
+      width: 1px;
+
+      background: var(--timeline-line);
+      pointer-events: none;
+    }
+
+    /* =================================
+       时间轴文章目录
+    ================================= */
+
+    .article-paper {
+      position: relative;
+
+      display: block;
+      width: 100%;
+
+      padding: 18px 15px 22px 30px;
+
+      border: none;
+      border-radius: 5px;
+
+      background: transparent;
+      color: var(--ink);
+
+      font-size: inherit;
+      text-align: left;
+
+      transition:
+        background 0.22s ease,
+        color 0.22s ease;
+    }
+
+    .timeline-dot {
+      position: absolute;
+
+      top: 24px;
+      left: 3px;
+
+      width: 9px;
+      height: 9px;
+
       border-radius: 50%;
-      background: #c9773f;
-      border: 2px solid rgba(255,253,248,0.95);
-      box-shadow: 0 0 0 2px rgba(160,140,90,0.25);
-      z-index: 1;
+      background: var(--timeline-dot);
+
+      transition:
+        background 0.22s ease,
+        box-shadow 0.22s ease;
     }
 
-    .item:hover h2 {
-      color: #000;
-    }
+    .article-date {
+      display: block;
 
-    .item:hover::before {
-      background: #a85c2c;
-    }
-
-    .item .date {
-      color: #aaa;
-      margin-bottom: 6px;
-      font-size: 0.85rem;
-    }
-
-    .item h2 {
       margin-bottom: 8px;
-      color: #333;
-      transition: color .2s;
+
+      color: var(--ink-date);
+      font-size: 0.76em;
+      letter-spacing: 0.6px;
+
+      transition: color 0.22s ease;
     }
 
-    .item .summary {
-      color: #888;
-      line-height: 1.7;
+    .article-title {
+      display: block;
+
+      margin-bottom: 9px;
+
+      color: var(--ink-title);
+      font-size: 1.12em;
+      font-weight: 400;
+
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+
+      transition: color 0.22s ease;
+    }
+
+    .article-summary {
+      display: block;
+
+      color: var(--ink-muted);
+      font-size: 0.84em;
+      line-height: 1.9;
+
+      overflow-wrap: anywhere;
+
+      transition: color 0.22s ease;
+    }
+
+    .article-paper:hover,
+    .article-paper:focus-visible {
+      background: var(--hover-paper);
+    }
+
+    .article-paper:hover .article-title,
+    .article-paper:focus-visible .article-title {
+      color: var(--hover-amber);
+    }
+
+    .article-paper:hover .article-date,
+    .article-paper:hover .article-summary {
+      color: var(--hover-amber);
+    }
+
+    .article-paper:hover .timeline-dot,
+    .article-paper:focus-visible .timeline-dot {
+      background: var(--hover-gold);
+
+      box-shadow:
+        0 0 0 4px rgba(185, 130, 69, 0.12);
+    }
+
+    /* =================================
+       右侧空白纸张
+       仅在目录状态显示
+    ================================= */
+
+    #right-page {
+      position: relative;
+
+      min-width: 0;
+      min-height: 680px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 55px;
+
+      border-radius: 0 12px 12px 0;
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(154, 117, 67, 0.045) 0%,
+          rgba(255, 248, 227, 0.18) 12%,
+          rgba(255, 250, 233, 0.28) 100%
+        );
+    }
+
+    #article-empty {
+      color: var(--ink-muted);
+
+      text-align: center;
+      font-size: 0.86em;
+      line-height: 2.2;
+      letter-spacing: 2px;
+
+      opacity: 0.55;
+    }
+
+    /* =================================
+       独立阅读页面
+    ================================= */
+
+    body.reading #content {
+      width: 100%;
+      max-width: 832px;
+
+      margin: 24px auto 60px;
+      padding: 42px 56px 90px;
+    }
+
+    body.reading #notebook {
+      display: none;
     }
 
     #article {
-      display: none;
+      position: relative;
+
+      width: 100%;
+      min-width: 0;
+
+      background: transparent;
     }
 
-    #article .back-btn {
-      color: #8a7a52;
-      cursor: pointer;
-      margin-bottom: 32px;
-      display: inline-block;
+    #article-reading {
+      animation: reading-appear 0.35s ease both;
     }
 
-    #article .back-btn:hover {
-      color: #6a5c3d;
+    @keyframes reading-appear {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
+    /* 返回目录 */
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+
+      margin-bottom: 36px;
+      padding: 6px 0;
+
+      border: none;
+      background: transparent;
+
+      color: var(--ink-muted);
+      font-size: 0.85em;
+
+      transition: color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--hover-amber);
+    }
+
+    /* 正文标题 */
 
     #article-header {
-      text-align: center;
-      margin-bottom: 40px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid rgba(160,140,90,0.3);
+      margin-bottom: 38px;
+      padding-bottom: 26px;
+
+      border-bottom: 1px solid
+        rgba(126, 99, 59, 0.22);
     }
 
-    #article h2 {
-      font-size: 1.6rem;
-      color: #3d3728;
+    #art-title {
+      margin-bottom: 16px;
+
+      color: var(--ink-title);
+
+      font-size: 1.75em;
+      font-weight: 400;
+      line-height: 1.6;
+
+      overflow-wrap: anywhere;
+    }
+
+    #art-date {
+      color: var(--ink-date);
+      font-size: 0.8em;
+      letter-spacing: 1px;
+    }
+
+    /* 正文内容 */
+
+    #art-body {
+      color: var(--ink);
+
+      font-size: 1em;
+      line-height: 2.15;
+
+      overflow-wrap: anywhere;
+    }
+
+    #art-body p {
+      margin-bottom: 1.35em;
+      text-indent: 2em;
+    }
+
+    #art-body strong,
+    #art-body b {
+      color: var(--ink-title);
       font-weight: 600;
-      margin-bottom: 12px;
     }
 
-    #article .date {
-      color: #a89c7d;
+    #art-body .qa-line {
+      color: var(--ink-title);
+      font-weight: 600;
     }
 
-    #article .body {
-      color: #4a4438;
-      line-height: 2.1;
-    }
+    /* =================================
+       返回顶部
+    ================================= */
 
     #back-top {
       position: fixed;
-      bottom: 36px;
-      right: 36px;
+      right: 32px;
+      bottom: 30px;
+
+      z-index: 90;
+
       width: 42px;
       height: 42px;
-      background: rgba(20,20,20,0.7);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 50%;
-      display: none;
+
+      display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      font-size: 1.1rem;
-      color: #e0dcd4;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-      transition: background .2s, color .2s;
-      z-index: 99;
-    }
 
-    #back-top:hover {
-      background: rgba(201,119,63,0.3);
-      color: #c9773f;
+      border: 1px solid var(--paper-border);
+      border-radius: 50%;
+
+      background: rgba(239, 226, 202, 0.88);
+      color: var(--ink-muted);
+
+      font-size: 20px;
+
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+
+      transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        background 0.2s ease;
     }
 
     #back-top.visible {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
-    @media (max-width: 768px) {
+    #back-top:hover {
+      background: #E3D0AC;
+      color: var(--hover-amber);
+    }
 
-      #sidebar {
-        position: fixed;
-        top: 53px;
-        left: 0;
-        height: calc(100vh - 53px);
-        z-index: 140;
+    /* =================================
+       中等宽度屏幕
+    ================================= */
+
+    @media (max-width: 1100px) {
+      #content {
+        width: calc(100% - 64px);
       }
 
-      #sidebar.open {
-        width: 60%;
-        min-width: unset;
+      #list {
+        padding: 40px 36px 50px 28px;
+      }
+
+      #right-page {
+        padding: 35px;
+      }
+    }
+
+    /* =================================
+       窄屏：单页笔记本
+    ================================= */
+
+    @media (max-width: 760px) {
+      #top-bar {
+        min-height: 58px;
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      #brand-name {
+        font-size: 15px;
+        letter-spacing: 0;
+      }
+
+      .top-actions {
+        gap: 12px;
+      }
+
+      #music-btn {
+        font-size: 20px;
+        padding: 3px;
+      }
+
+      #room-select-btn {
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+
+      .font-btns {
+        gap: 4px;
+      }
+
+      .font-btn {
+        font-size: 13px;
+        padding: 3px;
       }
 
       #content {
-        padding: 20px;
-        margin: 10px auto;
+        width: calc(100% - 32px);
+        margin: 20px auto 45px;
+      }
+
+      #notebook {
+        display: block;
+        min-height: 0;
+
+        border-radius: 6px;
+      }
+
+      #notebook::before,
+      #notebook::after {
+        display: none;
+      }
+
+      #list {
+        min-height: 0;
+
+        padding: 30px 22px 40px 20px;
+        border-radius: 6px;
+      }
+
+      #right-page {
+        display: none;
+      }
+
+      .list-heading {
+        padding-left: 15px;
+      }
+
+      .article-paper {
+        padding-right: 8px;
       }
 
       body.reading #content {
-        padding: 24px 18px;
+        width: 100%;
+        max-width: 832px;
+
+        margin: 12px auto 35px;
+        padding: 25px 24px 60px;
+      }
+
+      #art-title {
+        font-size: 1.5em;
+      }
+
+      #art-body {
+        line-height: 2.05;
+      }
+
+      .back-btn {
+        margin-bottom: 26px;
       }
 
       #back-top {
+        right: 18px;
         bottom: 20px;
-        right: 20px;
-      }
 
-      #main-wrap {
-        position: relative;
+        width: 36px;
+        height: 36px;
       }
-
     }
+
+    @media (max-width: 380px) {
+      #top-bar {
+        padding: 10px;
+      }
+
+      #brand-name {
+        font-size: 13px;
+      }
+
+      .top-actions {
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
   </style>
 </head>
 
 <body>
 
-  <!-- 顶部导航 -->
-  <div id="top-bar">
+  <!-- =================================
+       顶部导航
+       不参与页面滚动
+  ================================= -->
 
-    <button id="toggle-btn" onclick="toggleSidebar(event)">☰</button>
+  <header id="top-bar">
 
-    <span id="brand-name">YAN——理解世界</span>
+    <div id="brand-name">
+      YAN——理解世界
+    </div>
 
-    <!-- 音乐播放器入口 -->
-    <button
-      id="music-btn"
-      type="button"
-      title="打开音乐播放器"
-      aria-label="打开音乐播放器"
-    >♫</button>
-
-    <!-- 选择房间 -->
-    <div id="room-select-wrap">
+    <div class="top-actions">
 
       <button
-        id="room-select-btn"
+        id="music-btn"
         type="button"
-        aria-label="房间"
-        aria-expanded="false"
-      >
-  
-        <span>房间</span>
-        <span class="arrow">▾</span>
-      </button>
+        title="打开音乐播放器"
+        aria-label="打开音乐播放器"
+      >♫</button>
 
-      <div id="room-menu">
+      <div id="room-select-wrap">
 
-        <button class="room-option" type="button" data-page="home.html">
-   
-          <span>卧室</span>
+        <button
+          id="room-select-btn"
+          type="button"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <span>房间</span>
+          <span>⌄</span>
         </button>
 
-        <button class="room-option" type="button" data-page="photos.html">
-  
-          <span>照片馆</span>
-        </button>
+        <div id="room-menu">
 
-      </div>
+          <button
+            class="room-option"
+            type="button"
+            data-page="home.html"
+          >
+            卧室
+          </button>
 
-    </div>
-
-    <div class="font-btns">
-      <button class="font-btn" onclick="changeFontSize(1)">A+</button>
-      <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
-    </div>
-
-  </div>
-
-  <!-- 主体 -->
-  <div id="main-wrap">
-
-    <aside id="sidebar">
-
-      <nav id="article-nav"></nav>
-
-    </aside>
-
-    <main id="content">
-
-      <div id="list"></div>
-
-      <div id="article">
-
-        <span class="back-btn" onclick="showList()">← 返回列表</span>
-
-        <div id="article-header">
-
-          <h2 id="art-title"></h2>
-
-          <div class="date" id="art-date"></div>
+          <button
+            class="room-option"
+            type="button"
+            data-page="photos.html"
+          >
+            照片馆
+          </button>
 
         </div>
 
-        <div class="body" id="art-body"></div>
+      </div>
+
+      <div class="font-btns">
+
+        <button
+          class="font-btn"
+          type="button"
+          aria-label="缩小字号"
+          onclick="changeFontSize(-1)"
+        >A−</button>
+
+        <button
+          class="font-btn"
+          type="button"
+          aria-label="放大字号"
+          onclick="changeFontSize(1)"
+        >A+</button>
 
       </div>
+
+    </div>
+
+  </header>
+
+  <!-- =================================
+       独立滚动区域
+  ================================= -->
+
+  <div id="scroll-area">
+
+    <main id="content">
+
+      <!-- 完整的双页笔记本 -->
+
+      <div id="notebook">
+
+        <!-- 左页：文章目录 -->
+
+        <section id="list">
+
+          <div class="list-heading">
+
+            <h1>目录</h1>
+
+          </div>
+
+          <div id="list-items"></div>
+
+        </section>
+
+        <!-- 右页：空白纸张 -->
+
+        <section id="right-page">
+
+          <div id="article-empty">
+            选择一篇文字，开始阅读。
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- 独立正文区域 -->
+
+      <section id="article" hidden>
+
+        <div id="article-reading">
+
+          <button
+            class="back-btn"
+            type="button"
+            onclick="showList()"
+          >
+            ← 返回文章列表
+          </button>
+
+          <header id="article-header">
+
+            <h2 id="art-title"></h2>
+
+            <div id="art-date"></div>
+
+          </header>
+
+          <div id="art-body"></div>
+
+        </div>
+
+      </section>
 
     </main>
 
   </div>
 
-  <!-- 回到顶部 -->
-  <div id="back-top" onclick="scrollToTop()">↑</div>
+  <!-- 返回顶部 -->
+
+  <button
+    id="back-top"
+    type="button"
+    aria-label="返回顶部"
+    onclick="scrollToTop()"
+  >
+    ↑
+  </button>
 
   <!-- 文章数据 -->
+
   <script src="articles.js"></script>
 
   <script>
@@ -624,269 +1081,458 @@ body.reading .nav-item.active {
        页面元素
     ================================= */
 
-    const list = document.getElementById("list");
-    const articleView = document.getElementById("article");
-    const articleNav = document.getElementById("article-nav");
-    const sidebar = document.getElementById("sidebar");
-    const artBody = document.getElementById("art-body");
-    const content = document.getElementById("content");
-    const backTop = document.getElementById("back-top");
+    const scrollArea =
+      document.getElementById("scroll-area");
 
-    const roomSelectBtn = document.getElementById("room-select-btn");
-    const roomMenu = document.getElementById("room-menu");
+    const content =
+      document.getElementById("content");
+
+    const notebook =
+      document.getElementById("notebook");
+
+    const listItems =
+      document.getElementById("list-items");
+
+    const articleView =
+      document.getElementById("article");
+
+    const articleReading =
+      document.getElementById("article-reading");
+
+    const artTitle =
+      document.getElementById("art-title");
+
+    const artDate =
+      document.getElementById("art-date");
+
+    const artBody =
+      document.getElementById("art-body");
+
+    const backTop =
+      document.getElementById("back-top");
+
+    const roomMenu =
+      document.getElementById("room-menu");
+
+    const roomBtn =
+      document.getElementById("room-select-btn");
+
+    const roomWrap =
+      document.getElementById("room-select-wrap");
 
     let fontSize = 18;
+    let listScrollY = 0;
+    let activePaper = null;
 
     content.style.fontSize = fontSize + "px";
 
-
     /* =================================
-       打开外层音乐播放器
+       音乐播放器入口
     ================================= */
 
-    document.getElementById("music-btn").addEventListener("click", () => {
+    document
+      .getElementById("music-btn")
+      .addEventListener("click", function () {
 
-      window.parent.postMessage({
-        type: "open-player"
-      }, "*");
-
-    });
-
-
-    /* =================================
-       选择房间菜单
-    ================================= */
-
-    roomSelectBtn.addEventListener("click", (event) => {
-
-      event.stopPropagation();
-
-      const isOpen = roomMenu.classList.toggle("open");
-
-      roomSelectBtn.classList.toggle("active", isOpen);
-
-      roomSelectBtn.setAttribute("aria-expanded", String(isOpen));
-
-    });
-
-    document.querySelectorAll(".room-option").forEach(button => {
-
-      button.addEventListener("click", () => {
-
-        const page = button.dataset.page;
-
-        if (page === "home.html" || page === "photos.html") {
+        if (window.parent !== window) {
 
           window.parent.postMessage({
-            type: "navigate",
-            page: page
+            type: "open-player"
           }, "*");
 
         }
 
-        roomMenu.classList.remove("open");
+      });
 
-        roomSelectBtn.classList.remove("active");
+    /* =================================
+       房间菜单
+    ================================= */
 
-        roomSelectBtn.setAttribute("aria-expanded", "false");
+    function closeRoomMenu() {
+
+      roomMenu.classList.remove("open");
+
+      roomBtn.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+    }
+
+    roomBtn.addEventListener("click", function () {
+
+      const opened =
+        roomMenu.classList.toggle("open");
+
+      roomBtn.setAttribute(
+        "aria-expanded",
+        String(opened)
+      );
+
+    });
+
+    document.addEventListener(
+      "click",
+      function (event) {
+
+        if (!roomWrap.contains(event.target)) {
+          closeRoomMenu();
+        }
+
+      }
+    );
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (event.key === "Escape") {
+          closeRoomMenu();
+        }
+
+      }
+    );
+
+    document
+      .querySelectorAll(".room-option")
+      .forEach(function (button) {
+
+        button.addEventListener(
+          "click",
+          function () {
+
+            const page = button.dataset.page;
+
+            closeRoomMenu();
+
+            if (window.parent !== window) {
+
+              window.parent.postMessage({
+                type: "navigate",
+                page: page
+              }, "*");
+
+            } else {
+
+              window.location.href =
+                page === "home.html"
+                  ? "index.html"
+                  : page;
+
+            }
+
+          }
+        );
 
       });
 
-    });
-
-    document.addEventListener("click", (event) => {
-
-      if (!event.target.closest("#room-select-wrap")) {
-
-        roomMenu.classList.remove("open");
-
-        roomSelectBtn.classList.remove("active");
-
-        roomSelectBtn.setAttribute("aria-expanded", "false");
-
-      }
-
-    });
-
-
     /* =================================
-       文本格式化
+       文本安全处理
     ================================= */
 
-    function formatText(str) {
+    function escapeHTML(value) {
 
-      let escaped = str
+      return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    }
+
+    /* =================================
+       正文格式化
+    ================================= */
+
+    function formatText(value) {
+
+      const escaped = escapeHTML(value)
+
+        .replace(
+          /\*\*(.+?)\*\*/g,
+          "<strong>$1</strong>"
+        )
+
         .replace(
           /\[\[([0-9A-Fa-f]{6}):(.+?)\]\]/g,
           '<span style="color:#$1">$2</span>'
         );
 
       const lines = escaped
-        .split("\n")
-        .map(l => l.trim())
-        .filter(l => l.length > 0);
 
-      return lines.map(line => {
+        .split(/\r?\n/)
 
-        const isQuestion = /^Yan[：:]/.test(line);
+        .map(function (line) {
+          return line.trim();
+        })
 
-        return `<p class="${isQuestion ? 'qa-line' : ''}">${line}</p>`;
+        .filter(function (line) {
+          return line.length > 0;
+        });
+
+      return lines.map(function (line) {
+
+        const isQuestion =
+          /^Yan[：:]/.test(line);
+
+        return `
+          <p class="${isQuestion ? "qa-line" : ""}">
+            ${line}
+          </p>
+        `;
 
       }).join("");
 
     }
 
-
     /* =================================
-       滚动与回到顶部
+       摘要纯文本处理
     ================================= */
 
-    window.addEventListener("scroll", () => {
+    function plainText(value) {
 
-      backTop.classList.toggle("visible", window.scrollY > 300);
+      return String(value ?? "")
 
-    });
+        .replace(
+          /\*\*(.+?)\*\*/g,
+          "$1"
+        )
 
-    function scrollToTop() {
+        .replace(
+          /\[\[([0-9A-Fa-f]{6}):(.+?)\]\]/g,
+          "$2"
+        )
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+        .trim();
+
+    }
+
+    /* =================================
+       生成文章目录
+    ================================= */
+
+    function renderList() {
+
+      listItems.innerHTML = "";
+
+      if (
+        typeof articles === "undefined" ||
+        !Array.isArray(articles)
+      ) {
+
+        listItems.textContent = "暂无文章。";
+        return;
+
+      }
+
+      articles.forEach(function (article, index) {
+
+        const paper =
+          document.createElement("button");
+
+        paper.type = "button";
+        paper.className = "article-paper";
+
+        const dot =
+          document.createElement("span");
+
+        dot.className = "timeline-dot";
+        dot.setAttribute("aria-hidden", "true");
+
+        const date =
+          document.createElement("span");
+
+        date.className = "article-date";
+        date.textContent = article.date || "";
+
+        const title =
+          document.createElement("span");
+
+        title.className = "article-title";
+        title.textContent = article.title || "";
+
+        const summary =
+          document.createElement("span");
+
+        summary.className = "article-summary";
+
+        summary.textContent =
+          plainText(article.summary);
+
+        paper.appendChild(dot);
+        paper.appendChild(date);
+        paper.appendChild(title);
+
+        if (summary.textContent) {
+          paper.appendChild(summary);
+        }
+
+        paper.addEventListener(
+          "click",
+          function () {
+            showArticle(index, paper);
+          }
+        );
+
+        listItems.appendChild(paper);
+
       });
 
     }
 
-
     /* =================================
-       侧边栏
+       点击文章：独立全屏阅读
     ================================= */
 
-    function toggleSidebar(e) {
+    function showArticle(index, paper) {
 
-      if (e) e.stopPropagation();
+      const article = articles[index];
 
-      sidebar.classList.toggle("open");
+      if (!article) return;
+
+      // 保存目录滚动位置
+
+      listScrollY = scrollArea.scrollTop;
+      activePaper = paper;
+
+      // 加载文章内容
+
+      artTitle.textContent =
+        article.title || "";
+
+      artDate.textContent =
+        article.date || "";
+
+      artBody.innerHTML =
+        formatText(article.content);
+
+      // 隐藏完整笔记本
+
+      notebook.hidden = true;
+
+      // 进入独立阅读模式
+
+      document.body.classList.add("reading");
+
+      articleView.hidden = false;
+
+      // 重新触发正文淡入动画
+
+      articleReading.style.animation = "none";
+
+      void articleReading.offsetWidth;
+
+      articleReading.style.animation = "";
+
+      // 阅读从内容区域顶部开始
+
+      scrollArea.scrollTop = 0;
+
+      updateBackTop();
 
     }
 
-    document.addEventListener("click", (e) => {
-
-      if (
-        sidebar.classList.contains("open") &&
-        !sidebar.contains(e.target) &&
-        !e.target.closest("#toggle-btn")
-      ) {
-
-        sidebar.classList.remove("open");
-
-      }
-
-    });
-
-
     /* =================================
-       字体大小
-    ================================= */
-
-    function changeFontSize(delta) {
-
-      fontSize = Math.min(Math.max(fontSize + delta, 12), 24);
-
-      content.style.fontSize = fontSize + "px";
-
-    }
-
-
-    /* =================================
-       返回文章列表
+       返回目录：恢复完整双页笔记本
     ================================= */
 
     function showList() {
 
-      list.style.display = "flex";
+      // 隐藏独立正文
 
-      articleView.style.display = "none";
+      articleView.hidden = true;
+
+      // 退出阅读模式
 
       document.body.classList.remove("reading");
 
-      document.querySelectorAll(".nav-item").forEach(b => {
+      // 恢复整本笔记本
 
-        b.classList.remove("active");
+      notebook.hidden = false;
+
+      // 恢复原来的目录浏览位置
+
+      requestAnimationFrame(function () {
+
+        if (activePaper) {
+
+          activePaper.focus({
+            preventScroll: true
+          });
+
+        }
+
+        scrollArea.scrollTop = listScrollY;
+
+        updateBackTop();
 
       });
 
     }
 
-
     /* =================================
-       打开文章
+       字号调节
     ================================= */
 
-    function showArticle(i) {
+    function changeFontSize(delta) {
 
-      list.style.display = "none";
+      fontSize = Math.max(
+        14,
+        Math.min(26, fontSize + delta)
+      );
 
-      articleView.style.display = "block";
+      content.style.fontSize =
+        fontSize + "px";
 
-      document.body.classList.add("reading");
+    }
 
-      document.getElementById("art-title").textContent = articles[i].title;
+    /* =================================
+       返回顶部
+       监听独立内容区域的滚动
+    ================================= */
 
-      document.getElementById("art-date").textContent = articles[i].date;
+    function updateBackTop() {
 
-      artBody.innerHTML = formatText(articles[i].content);
+      backTop.classList.toggle(
+        "visible",
+        scrollArea.scrollTop > 300
+      );
 
-      window.scrollTo({
+    }
+
+    scrollArea.addEventListener(
+      "scroll",
+      updateBackTop,
+      { passive: true }
+    );
+
+    function scrollToTop() {
+
+      const reducedMotion =
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+      scrollArea.scrollTo({
         top: 0,
-        behavior: "smooth"
+        behavior: reducedMotion ? "auto" : "smooth"
       });
-
-      document.querySelectorAll(".nav-item").forEach(b => {
-
-        b.classList.remove("active");
-
-      });
-
-      articleNav.children[i].classList.add("active");
 
     }
 
-
     /* =================================
-       生成文章列表与侧边导航
+       页面初始化
     ================================= */
 
-    articles.forEach((a, i) => {
+    renderList();
 
-      const div = document.createElement("div");
+    notebook.hidden = false;
+    articleView.hidden = true;
 
-      div.className = "item";
+    scrollArea.scrollTop = 0;
 
-      div.innerHTML =
-        "<div class='date'>" + a.date + "</div>" +
-        "<h2>" + a.title + "</h2>" +
-        "<div class='summary'>" + a.summary + "</div>";
-
-      div.onclick = () => showArticle(i);
-
-      list.appendChild(div);
-
-
-      const btn = document.createElement("div");
-
-      btn.className = "nav-item";
-
-      btn.textContent = a.title;
-
-      btn.onclick = () => showArticle(i);
-
-      articleNav.appendChild(btn);
-
-    });
+    updateBackTop();
 
   </script>
 
