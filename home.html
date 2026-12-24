@@ -1,11 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>YAN</title>
-<link rel="icon" type="image/png" href="favicon.png"><style>
+<link rel="icon" type="image/png" href="favicon.png">
+
+<style>
 * {
   box-sizing: border-box;
   margin: 0;
@@ -24,7 +25,9 @@ body {
   color: #f1e2c4;
 }
 
-/* 房间背景 */
+/* =========================
+   房间背景
+========================= */
 
 #viewport {
   position: fixed;
@@ -55,7 +58,9 @@ body {
   pointer-events: none;
 }
 
-/* 关灯效果 */
+/* =========================
+   关灯效果
+========================= */
 
 #darkLayer {
   position: absolute;
@@ -78,7 +83,9 @@ body.off #darkLayer {
   opacity: 1;
 }
 
-/* 通用透明交互区域 */
+/* =========================
+   通用交互区域
+========================= */
 
 .hotspot {
   position: absolute;
@@ -92,6 +99,7 @@ body.off #darkLayer {
   outline: none;
   z-index: 5;
   font-family: inherit;
+  overflow: visible;
 }
 
 .hotspot:focus-visible {
@@ -99,7 +107,9 @@ body.off #darkLayer {
   outline-offset: 4px;
 }
 
-/* 吊灯 */
+/* =========================
+   吊灯
+========================= */
 
 #lamp {
   left: 23.5%;
@@ -108,6 +118,52 @@ body.off #darkLayer {
   height: 19%;
   z-index: 6;
 }
+
+/* 吊灯悬停文字 */
+
+#lamp::after {
+  content: attr(data-hint);
+  position: absolute;
+
+  left: 50%;
+  top: 77%;
+
+  transform: translate(-50%, 5px);
+
+  padding: 5px 13px;
+
+  color: rgba(245, 224, 190, .92);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: .16em;
+  white-space: nowrap;
+
+  background: rgba(46, 32, 21, .72);
+  border-radius: 2px;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity .35s ease,
+    transform .35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #lamp:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+#lamp:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================
+   两本笔记本
+========================= */
 
 /* 影像笔记本 */
 
@@ -127,6 +183,172 @@ body.off #darkLayer {
   height: 18%;
 }
 
+/* =========================
+   笔记本呼吸灯
+========================= */
+
+#photosBook::before,
+#writingBook::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 12% 10%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 218, 158, .19) 0%,
+    rgba(255, 207, 139, .10) 42%,
+    transparent 75%
+  );
+
+  filter: blur(13px);
+
+  pointer-events: none;
+
+  opacity: .45;
+}
+
+/* 两本书使用不同的呼吸节奏 */
+
+#photosBook::before {
+  animation: bookBreathOne 7s ease-in-out infinite;
+}
+
+#writingBook::before {
+  animation: bookBreathTwo 8.5s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+@keyframes bookBreathOne {
+  0%, 100% {
+    opacity: .30;
+    transform: scale(.94);
+  }
+
+  50% {
+    opacity: .72;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes bookBreathTwo {
+  0%, 100% {
+    opacity: .25;
+    transform: scale(.95);
+  }
+
+  50% {
+    opacity: .62;
+    transform: scale(1.05);
+  }
+}
+
+/* =========================
+   不规则纸条提示
+========================= */
+
+#photosBook::after,
+#writingBook::after {
+  content: "翻开看看";
+
+  position: absolute;
+
+  left: 50%;
+  top: -28%;
+
+  width: 120px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #59452f;
+
+  font-family:
+    "Noto Serif SC",
+    "Songti SC",
+    serif;
+
+  font-size: 18px;
+  font-weight: 400;
+
+  letter-spacing: .13em;
+
+  white-space: nowrap;
+
+  background: #e8d9b9;
+
+  clip-path: polygon(
+    3% 8%,
+    94% 0,
+    100% 16%,
+    97% 87%,
+    82% 94%,
+    55% 89%,
+    31% 100%,
+    5% 91%,
+    0 72%
+  );
+
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, .12);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity .4s ease,
+    transform .45s cubic-bezier(.2, .7, .3, 1);
+}
+
+/* 两张纸条略微错开角度 */
+
+#photosBook::after {
+  transform: translate(-50%, 7px) rotate(-4deg);
+}
+
+#writingBook::after {
+  transform: translate(-50%, 7px) rotate(3deg);
+}
+
+/* 鼠标悬停 */
+
+@media (hover: hover) and (pointer: fine) {
+
+  #photosBook:hover::after,
+  #writingBook:hover::after {
+    opacity: .96;
+  }
+
+  #photosBook:hover::after {
+    transform: translate(-50%, 0) rotate(-4deg);
+  }
+
+  #writingBook:hover::after {
+    transform: translate(-50%, 0) rotate(3deg);
+  }
+}
+
+/* 键盘焦点 */
+
+#photosBook:focus-visible::after,
+#writingBook:focus-visible::after {
+  opacity: .96;
+}
+
+#photosBook:focus-visible::after {
+  transform: translate(-50%, 0) rotate(-4deg);
+}
+
+#writingBook:focus-visible::after {
+  transform: translate(-50%, 0) rotate(3deg);
+}
+
 /* 点击反馈 */
 
 #photosBook:active,
@@ -134,7 +356,9 @@ body.off #darkLayer {
   filter: brightness(1.08);
 }
 
-/* 星星音乐灯 */
+/* =========================
+   星星音乐灯
+========================= */
 
 #radio {
   left: 62%;
@@ -148,8 +372,10 @@ body.off #darkLayer {
 
 #radio::after {
   content: "";
+
   position: absolute;
   inset: 3% 5%;
+
   border-radius: 50%;
 
   background: radial-gradient(
@@ -161,8 +387,11 @@ body.off #darkLayer {
   );
 
   filter: blur(12px);
+
   opacity: .55;
+
   pointer-events: none;
+
   animation: starGlow 4s ease-in-out infinite;
 }
 
@@ -178,15 +407,68 @@ body.off #darkLayer {
   }
 }
 
-/* 星星灯周围：蓝色漂浮音符 */
+/* 星星玩偶悬停提示 */
+
+#radio::before {
+  content: "听一会儿音乐";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: -3%;
+
+  transform: translate(-50%, 6px);
+
+  padding: 6px 12px;
+
+  color: rgba(245, 224, 190, .94);
+
+  font-size: 18px;
+  font-weight: 400;
+
+  letter-spacing: .12em;
+
+  white-space: nowrap;
+
+  background: rgba(46, 32, 21, .72);
+
+  border-radius: 2px;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity .4s ease,
+    transform .4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #radio:hover::before {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+#radio:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================
+   星星周围的蓝色漂浮音符
+========================= */
 
 .music-note {
   position: absolute;
   z-index: 7;
+
   color: #6D91B3;
+
   font-family: Arial, sans-serif;
   font-weight: 400;
   line-height: 1;
+
   pointer-events: none;
   user-select: none;
 
@@ -262,7 +544,10 @@ body.off #darkLayer {
   }
 }
 
-/* 书架上的隐藏彩蛋 */
+/* =========================
+   书架上的隐藏彩蛋
+   保持原设计不变
+========================= */
 
 #memoryTag {
   left: 8.5%;
@@ -272,7 +557,9 @@ body.off #darkLayer {
   z-index: 5;
 }
 
-/* December 16 纪念角落 */
+/* =========================
+   December 16 纪念角落
+========================= */
 
 .memory-overlay[hidden] {
   display: none !important;
@@ -311,7 +598,9 @@ body.off #darkLayer {
 
 .memory-card {
   position: relative;
+
   width: min(440px, 100%);
+
   padding: 48px 30px 38px;
 
   text-align: center;
@@ -341,6 +630,7 @@ body.off #darkLayer {
 .memory-card::before,
 .memory-card::after {
   content: "";
+
   position: absolute;
   left: 50%;
 
@@ -406,6 +696,7 @@ body.off #darkLayer {
 
 .memory-close {
   display: block;
+
   margin: 28px auto 0;
   padding: 8px 18px;
 
@@ -430,9 +721,33 @@ body.off #darkLayer {
   color: #fff0d1;
 }
 
-/* 移动端 */
+/* =========================
+   页面转场
+========================= */
+
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+
+  background: #141414;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity .6s ease;
+}
+
+#fade.show {
+  opacity: 1;
+}
+
+/* =========================
+   移动端
+========================= */
 
 @media (max-width: 600px) {
+
   .memory-card {
     width: min(390px, 100%);
     padding: 42px 24px 34px;
@@ -447,9 +762,12 @@ body.off #darkLayer {
   }
 }
 
-/* 减少动画模式 */
+/* =========================
+   减少动画模式
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -458,6 +776,7 @@ body.off #darkLayer {
     animation-iteration-count: 1 !important;
   }
 }
+
 </style>
 </head>
 
@@ -484,6 +803,7 @@ body.off #darkLayer {
       type="button"
       aria-label="开关灯"
       aria-pressed="false"
+      data-hint="关灯"
     ></button>
 
     <!-- 影像笔记本 -->
@@ -585,33 +905,48 @@ body.off #darkLayer {
 </section>
 
 <script>
+
 (function () {
 
   const sceneFrame = document.getElementById('sceneFrame');
+
   const lamp = document.getElementById('lamp');
+
   const photosBook = document.getElementById('photosBook');
+
   const writingBook = document.getElementById('writingBook');
+
   const radio = document.getElementById('radio');
+
   const memoryTag = document.getElementById('memoryTag');
+
   const memoryOverlay = document.getElementById('memoryOverlay');
+
   const memoryClose = document.getElementById('memoryClose');
+
   const fade = document.getElementById('fade');
 
   const reduceMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
-  /* 房间自适应缩放 */
+
+  /* =========================
+     房间自适应缩放
+  ========================= */
 
   function updateSceneScale() {
 
     const vw = window.innerWidth;
+
     const vh = window.innerHeight;
 
     const imageWidth = 1536;
+
     const imageHeight = 864;
 
     const scaleX = vw / imageWidth;
+
     const scaleY = vh / imageHeight;
 
     let scale;
@@ -619,24 +954,34 @@ body.off #darkLayer {
     const isPortrait = vh > vw;
 
     if (isPortrait) {
+
       scale = Math.min(scaleX, scaleY);
+
     } else {
+
       scale = Math.max(scaleX, scaleY);
+
     }
 
     sceneFrame.style.transform =
       'translate(-50%, -50%) scale(' + scale + ')';
+
   }
 
   window.addEventListener('resize', updateSceneScale);
 
   window.addEventListener('orientationchange', function () {
+
     setTimeout(updateSceneScale, 100);
+
   });
 
   updateSceneScale();
 
-  /* 吊灯开关 */
+
+  /* =========================
+     吊灯开关
+  ========================= */
 
   function toggleLamp() {
 
@@ -646,11 +991,22 @@ body.off #darkLayer {
       'aria-pressed',
       off ? 'true' : 'false'
     );
+
+    /* 动态更新悬停提示 */
+
+    lamp.setAttribute(
+      'data-hint',
+      off ? '开灯' : '关灯'
+    );
+
   }
 
   lamp.addEventListener('click', toggleLamp);
 
-  /* 笔记本页面跳转 */
+
+  /* =========================
+     笔记本页面跳转
+  ========================= */
 
   function navigateToPage(event) {
 
@@ -675,6 +1031,7 @@ body.off #darkLayer {
       }, '*');
 
       return;
+
     }
 
     fade.style.background =
@@ -692,23 +1049,32 @@ body.off #darkLayer {
       }, '*');
 
     }, 600);
+
   }
 
   photosBook.addEventListener('click', navigateToPage);
+
   writingBook.addEventListener('click', navigateToPage);
 
-  /* 星星音乐播放器 */
+
+  /* =========================
+     星星音乐播放器
+  ========================= */
 
   function openPlayer() {
 
     window.parent.postMessage({
       type: 'open-player'
     }, '*');
+
   }
 
   radio.addEventListener('click', openPlayer);
 
-  /* 打开纪念角落 */
+
+  /* =========================
+     打开纪念角落
+  ========================= */
 
   function openMemory() {
 
@@ -725,10 +1091,15 @@ body.off #darkLayer {
       memoryOverlay.classList.add('open');
 
       memoryClose.focus();
+
     });
+
   }
 
-  /* 关闭纪念角落 */
+
+  /* =========================
+     关闭纪念角落
+  ========================= */
 
   function closeMemory() {
 
@@ -755,10 +1126,13 @@ body.off #darkLayer {
           memoryOverlay.hidden = true;
 
           memoryTag.focus();
+
         }
 
       }, 650);
+
     }
+
   }
 
   memoryTag.addEventListener('click', openMemory);
@@ -768,8 +1142,11 @@ body.off #darkLayer {
   memoryOverlay.addEventListener('click', function (event) {
 
     if (event.target === memoryOverlay) {
+
       closeMemory();
+
     }
+
   });
 
   document.addEventListener('keydown', function (event) {
@@ -778,11 +1155,17 @@ body.off #darkLayer {
       event.key === 'Escape' &&
       !memoryOverlay.hidden
     ) {
+
       closeMemory();
+
     }
+
   });
 
-  /* 返回房间时恢复状态 */
+
+  /* =========================
+     返回房间时恢复状态
+  ========================= */
 
   window.addEventListener('pageshow', function () {
 
@@ -792,10 +1175,14 @@ body.off #darkLayer {
 
     lamp.setAttribute('aria-pressed', 'false');
 
+    lamp.setAttribute('data-hint', '关灯');
+
     updateSceneScale();
+
   });
 
 })();
+
 </script>
 
 </body>
