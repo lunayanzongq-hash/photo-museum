@@ -1,4 +1,4 @@
-﻿﻿const photos = [
+﻿const photos = [
   { src: "photos/1.jpg", date: "2025年12月23日", caption: "光从门缝延伸出来", category: "2023-2025", desc: "作为页面的背景图刚好合适。" },
   { src: "photos/2.jpg", date: "2013年11月", caption: "那时大伯还在", category: "山的这头", desc: "姑父看着也年轻的多。" },
   { src: "photos/3.jpg", date: "2016年", caption: "每个人都有自己的孤独时刻", category: "山的这头", desc: "奶奶在门口坐着。" },
@@ -28,7 +28,7 @@
   { src: "photos/27.jpg", date: "2023年9月21日", caption: "在书店工作的日子", category: "2023-2025", desc: "老李拍的我。" },
   { src: "photos/28.jpg", date: "2019年5月2日", caption: "西山水坑里的蝌蚪", category: "2019-2022",  },
   { src: "photos/29.jpg", date: "2021年5月26日", caption: "上身肌肉", category: "2019-2022", desc: "无他，纯展示。" },
-  { src: "photos/30.jpg", date: "2022年3月18日", caption: "深蹲", category: "2019-2022", desc: "动作质量很满意，我这该死的完美。" },
+  { src: "photos/30.jpg", date: "2015-2019", caption: "夜间火车", category: "2015-2019",  desc: "找了很久线索，已经不知道是哪一年拍的了。"},
   { src: "photos/31.jpg", date: "2026年4月14日", caption: "一封回信", category: "2026", desc: "我知道那段手术经历对你来说很难忘，你曾和我说过，我不知道怎么安慰你。那些你忘记的和记住的事都是你的生活。我一个人走在小巷里，看着80年代的房子和柑橘树，蹲在地上伪装成静物拍摄燕子和蜜蜂，那时我无比满足。也正如学游泳和练力量时，我会闭上眼睛在心里预演几遍。专注是一份礼物，也是让时间静止的秘诀。纵使有许多悲伤，希望我们都不要忘了曾经那些平静的时刻。" },
   { src: "photos/32.jpg", date: "2020年7月7日", caption: "高杠深蹲", category: "2019-2022", desc: "下身肌肉明显练出来了，很少穿紧身的衣服，记得这是迪卡侬的童装短裤。" },
   { src: "photos/33.jpg", date: "2021年4月29日", caption: "下身肌肉", category: "2019-2022", desc: "无他，纯展示。" },
@@ -57,10 +57,6 @@
   { src: "photos/56.jpg", date: "2026年6月5日", caption: "恒山", category: "2026", desc: "北方的山光秃秃的，爬山的时候总是想到衡山，实在是太短暂了。" },
   { src: "photos/57.jpg", date: "2026年12月2日", caption: "圣诞快乐", category: "2026",  },
   { src: "photos/58.jpg", date: "2026年10月25日", caption: "小王子", category: "2026",  },
-
-
-
-
 ];
 
 (function () {
@@ -832,9 +828,8 @@
 
   }
 
-
   /* ==============================
-     18. 随机照片开场
+     18. 每日指定照片 / 随机照片开场
   ============================== */
 
   function initIntro() {
@@ -844,10 +839,31 @@
     const introEnter = $("intro-enter");
     const introDate = $("intro-date");
 
-    const photo =
-      photos[Math.floor(Math.random() * photos.length)];
+    // 每日指定照片
+    // 没有设置的日期，继续随机抽取
+    const dailyPhotos = {
+      
+      "2026-12-24": "photos/57.jpg",
+      "2026-12-25": "photos/57.jpg",
+      "2026-12-26": "photos/57.jpg",
+    };
 
+    // 获取今天的日期
     const now = new Date();
+
+    const today = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0")
+    ].join("-");
+
+    // 根据日期选择照片
+    const dailyPhoto = dailyPhotos[today];
+
+    const photo = dailyPhoto
+      ? photos.find(item => item.src === dailyPhoto) ||
+        photos[Math.floor(Math.random() * photos.length)]
+      : photos[Math.floor(Math.random() * photos.length)];
 
     const weeks = [
       "星期日",
@@ -941,6 +957,7 @@
   }
 
 
+ 
   /* ==============================
      19. 初始化
   ============================== */

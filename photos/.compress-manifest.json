@@ -481,22 +481,6 @@
       "paramVersion": "cb02a7a99ae9b1ae",
       "outputHash": "dcb414519e6b0a4680c99a0cf874fc4f115bbc9c9bea65892a9c478b17783739",
       "thumbHash": "d36f703271d1034f128220a9b4789696125c1a33e61f008b19919814a1411311"
-    },
-    "room-wide.jpg": {
-      "status": "done",
-      "sourceHash": "5d3fe73771aa34d87035eac122a84f76edc564ddc7a5ee4b2274abe59df3d86d",
-      "backupFile": "room-wide.jpg",
-      "paramVersion": "cb02a7a99ae9b1ae",
-      "outputHash": "d6fd2f793a0f2130ef388ca68cd36232dd90ad95847950deabfa880f1c18bdea",
-      "thumbHash": "1c3d19bf914056fe69cb5b5944483b932abe51635fdcb0964ac1a993227b856d"
-    },
-    "room.jpg": {
-      "status": "done",
-      "sourceHash": "28cfc4dc9b1d1d3147c14af15530f49a97e1025899c37e74fa6dba8dc5df0448",
-      "backupFile": "room.jpg",
-      "paramVersion": "cb02a7a99ae9b1ae",
-      "outputHash": "0d67eb3b428df74a3739793c446018aab975468bd51cdadcf8a7af40c0d8d244",
-      "thumbHash": "ebc2a6e390e69e98aa4ff5c9fcf7d63618ef0b2c2fe2ef46036116566e7fe739"
     }
   }
 }
