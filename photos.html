@@ -4,21 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YAN——看见世界</title>
-<link rel="icon" type="image/png" href="./favicon.png?v=3"><link rel="stylesheet" href="style.css?v=35">
+<link rel="icon" type="image/png" href="./favicon.png?v=da32c8b2">
+<link rel="stylesheet" href="base.css?v=8df0f2e4">
+<link rel="stylesheet" href="style.css?v=e180e7cf">
 <style>
   /* 随机明信片初始化期间，隐藏照片墙和导航 */
-  body:has(#photo-intro[hidden]:not(.leaving)) {
+  body.intro-loading {
     background: #111111;
   }
 
-  body:has(#photo-intro[hidden]:not(.leaving)) #top-bar,
-  body:has(#photo-intro[hidden]:not(.leaving)) #gallery {
+  body.intro-loading #top-bar,
+  body.intro-loading #gallery {
     visibility: hidden;
   }
 </style>
 </head>
 
-<body>
+<body class="intro-loading">
 
   <div id="photo-intro" hidden>
     <button id="intro-enter" type="button">
@@ -54,7 +56,7 @@
         aria-label="音乐播放器"
       >🎵</button>
 
-      <div class="room-switcher">
+      <div class="room-menu-wrap">
 
         <button
           id="room-menu-btn"
@@ -98,8 +100,6 @@
 
       <aside id="story-panel" aria-hidden="true">
 
-        <button id="story-close" aria-label="关闭文字介绍">×</button>
-
         <div class="story-content">
 
           <div class="story-text">
@@ -126,6 +126,8 @@
 
   </div>
 
+  <script src="shared.js?v=6dcc693e"></script>
+
   <script>
     (function () {
 
@@ -134,6 +136,7 @@
 
       function leaveIntro() {
         intro.classList.add("leaving");
+        document.body.classList.remove("intro-loading");
         document.body.style.overflow = "";
 
         setTimeout(function () {
@@ -156,76 +159,18 @@
       document
         .getElementById("music-btn")
         .addEventListener("click", function () {
-          window.parent.postMessage({
-            type: "open-player"
-          }, "*");
+          YAN.openPlayer();
         });
 
-      const menuBtn = document.getElementById("room-menu-btn");
-      const menu = document.getElementById("room-menu");
-
-      function closeMenu() {
-        menu.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      }
-
-      menuBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-
-        const opened = menu.classList.toggle("open");
-
-        menuBtn.setAttribute(
-          "aria-expanded",
-          String(opened)
-        );
-      });
-
-      menu.querySelectorAll("button[data-page]").forEach(function (button) {
-
-        button.addEventListener("click", function () {
-
-          const page = button.dataset.page;
-
-          closeMenu();
-
-          if (window.parent !== window) {
-
-            window.parent.postMessage({
-              type: "navigate",
-              page: page
-            }, "*");
-
-          } else {
-
-            window.location.href = page;
-
-          }
-
-        });
-
-      });
-
-      document.addEventListener("click", function (e) {
-
-        if (
-          !menu.contains(e.target) &&
-          !menuBtn.contains(e.target)
-        ) {
-          closeMenu();
-        }
-
-      });
+      YAN.bindRoomMenu(
+        document.getElementById("room-menu-btn"),
+        document.getElementById("room-menu")
+      );
 
     })();
   </script>
 
-  <script>
-    document.write(
-      '<script src="script.js?v=' +
-      Date.now() +
-      '"><\/script>'
-    );
-  </script>
+  <script src="script.js?v=0726ed64"></script>
 
 </body>
 </html>

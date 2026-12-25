@@ -2,10 +2,6 @@
    01. 全局基础样式
 ============================== */
 
-* {
-  box-sizing: border-box;
-}
-
 html {
   min-height: 100%;
 }
@@ -28,12 +24,6 @@ button {
   font-family: inherit;
   cursor: pointer;
 }
-
-.hidden,
-[hidden] {
-  display: none !important;
-}
-
 
 /* ==============================
    02. 顶部导航栏
@@ -76,54 +66,6 @@ button {
 .music-page-btn:hover,
 .room-menu-btn:hover {
   color: #fff;
-}
-
-
-/* ==============================
-   03. 房间切换菜单
-============================== */
-
-.room-switcher {
-  position: relative;
-}
-
-.room-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 100;
-  min-width: 100px;
-  padding: 6px;
-  background: rgba(30, 25, 20, .96);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-5px);
-  transition:
-    opacity .2s ease,
-    visibility .2s ease,
-    transform .2s ease;
-}
-
-.room-menu.open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.room-menu button {
-  display: block;
-  width: 100%;
-  padding: 10px 16px;
-  border: none;
-  background: transparent;
-  color: #e8dfd1;
-  font-size: 13px;
-}
-
-.room-menu button:hover {
-  background: rgba(255, 255, 255, .08);
 }
 
 
@@ -421,11 +363,6 @@ button {
   visibility: visible;
   pointer-events: auto;
 }
-
-#story-close {
-  display: none !important;
-}
-
 
 /* ==============================
    12. 文字排版
@@ -837,13 +774,6 @@ button {
 ============================== */
 
 @media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0s !important;
-    transition-duration: 0s !important;
-  }
 
   .story-text.story-visible #story-date,
   .story-text.story-visible #story-title,

@@ -1,5 +1,10 @@
 {
   "dependencies": {
     "sharp": "^0.35.5"
+  },
+  "scripts": {
+    "bump": "node tools/bump-version.js",
+    "hooks": "git config core.hooksPath .githooks",
+    "prepare": "npm run hooks"
   }
 }

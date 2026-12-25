@@ -1,0 +1,96 @@
+/* =================================
+   各页面共用基础样式
+   由 index / home / photos / writing 引入
+================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/* =================================
+   房间下拉菜单组件
+   主题色由各页面通过 CSS 变量提供
+================================= */
+
+.room-menu-wrap {
+  position: relative;
+}
+
+.room-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 100;
+
+  min-width: 100px;
+  padding: 6px;
+
+  background: var(--room-menu-bg, rgba(30, 25, 20, .96));
+  border: var(--room-menu-border, none);
+  border-radius: var(--room-menu-radius, 0);
+  box-shadow: var(--room-menu-shadow, none);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(-5px);
+
+  transition:
+    opacity .2s ease,
+    visibility .2s ease,
+    transform .2s ease;
+}
+
+.room-menu.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.room-menu button {
+  display: block;
+  width: 100%;
+
+  padding: 10px 16px;
+
+  border: none;
+  border-radius: 3px;
+
+  background: transparent;
+
+  color: var(--room-menu-color, #e8dfd1);
+  font-size: var(--room-menu-font-size, 13px);
+
+  text-align: left;
+  white-space: nowrap;
+}
+
+.room-menu button:hover {
+  background: var(--room-menu-hover, rgba(255, 255, 255, .08));
+}
+
+/* =================================
+   减少动态效果
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}

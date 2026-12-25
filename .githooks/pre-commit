@@ -1,0 +1,4 @@
+#!/bin/sh
+# pre-commit 钩子：自动更新静态资源版本号并纳入本次提交
+node tools/bump-version.js
+git add index.html home.html photos.html writing.html

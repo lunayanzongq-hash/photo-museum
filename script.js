@@ -63,11 +63,7 @@
 
   "use strict";
 
-  if (
-    typeof photos === "undefined" ||
-    !Array.isArray(photos) ||
-    photos.length === 0
-  ) {
+  if (photos.length === 0) {
     console.error("照片数据未加载");
     return;
   }
@@ -116,6 +112,48 @@
 
 
   /* ==============================
+     01.5 图片加载：按顺序尝试地址，
+     全部失败时执行 onFail
+  ============================== */
+
+  function loadImage(img, sources, onOk, onFail) {
+
+    let index = 0;
+
+    img.onerror = function () {
+
+      index++;
+
+      if (index < sources.length) {
+
+        img.src = sources[index];
+
+        return;
+
+      }
+
+      onFail();
+
+    };
+
+    img.onload = function () {
+
+      onOk();
+
+    };
+
+    img.src = sources[0];
+
+    if (img.complete && img.naturalWidth > 0) {
+
+      onOk();
+
+    }
+
+  }
+
+
+  /* ==============================
      02. 照片墙
   ============================== */
 
@@ -141,24 +179,12 @@
       img.loading = "lazy";
       img.decoding = "async";
 
-      let fallbackUsed = false;
-
-      img.onerror = function () {
-
-        if (!fallbackUsed) {
-
-          fallbackUsed = true;
-          img.src = photo.src;
-
-        } else {
-
-          item.hidden = true;
-
-        }
-
-      };
-
-      img.src = photo.thumb;
+      loadImage(
+        img,
+        [photo.thumb, photo.src],
+        function () {},
+        function () { item.hidden = true; }
+      );
 
       item.appendChild(img);
 
@@ -215,6 +241,26 @@
       storyOpen && isWide
     );
 
+    // 在给定矩形内按比例拟合照片尺寸
+    function fit(boxWidth, boxHeight) {
+
+      const width = Math.min(
+        boxWidth,
+        Math.max(1, boxHeight) * ratio
+      );
+
+      return {
+        width: width,
+        height: width / ratio
+      };
+
+    }
+
+    const reservedWidth = Math.min(
+      300,
+      Math.max(180, availableWidth * .20),
+      availableWidth * .38
+    );
 
     // 手机端：保持原有上下布局
 
@@ -224,39 +270,32 @@
         availableHeight * .35
       );
 
-      stageWidth = availableWidth;
+      drawerWidth = availableWidth;
 
-      const maxPhotoHeight = Math.max(
-        1,
+      const box = fit(
+        availableWidth,
         availableHeight - drawerHeight
       );
 
-      photoWidth = Math.min(
-        stageWidth,
-        maxPhotoHeight * ratio
-      );
+      photoWidth = box.width;
+      photoHeight = box.height;
 
-      photoHeight = photoWidth / ratio;
-
+      stageWidth = availableWidth;
       stageHeight = photoHeight;
-
-      drawerWidth = availableWidth;
-
 
     // 宽屏电脑：照片独立居中
 
     } else if (storyOpen && isWide) {
 
-      const reservedWidth = 260;
-
       stageHeight = availableHeight;
 
-      photoWidth = Math.min(
-        screenWidth - reservedWidth * 2,
-        stageHeight * ratio
+      const box = fit(
+        screenWidth - 260 * 2,
+        stageHeight
       );
 
-      photoHeight = photoWidth / ratio;
+      photoWidth = box.width;
+      photoHeight = box.height;
 
       stageWidth = photoWidth;
 
@@ -265,55 +304,40 @@
 
       drawerHeight = stageHeight;
 
-
     // 窄屏电脑：保持原有左右布局
 
     } else if (storyOpen) {
 
-      const reservedWidth = Math.min(
-        300,
-        Math.max(180, availableWidth * .20),
-        availableWidth * .38
-      );
-
       stageHeight = availableHeight;
 
-      photoWidth = Math.min(
+      const box = fit(
         availableWidth - reservedWidth,
-        stageHeight * ratio
+        stageHeight
       );
 
-      photoHeight = photoWidth / ratio;
+      photoWidth = box.width;
+      photoHeight = box.height;
 
       stageWidth = photoWidth;
 
       drawerWidth = availableWidth - photoWidth;
-
       drawerHeight = stageHeight;
-
 
     // 未展开文字：照片正常居中
 
     } else {
 
       stageWidth = availableWidth;
-
       stageHeight = availableHeight;
 
-      photoWidth = Math.min(
-        stageWidth,
-        stageHeight * ratio
-      );
+      const box = fit(stageWidth, stageHeight);
 
-      photoHeight = photoWidth / ratio;
+      photoWidth = box.width;
+      photoHeight = box.height;
 
       drawerWidth = isMobile
         ? availableWidth
-        : Math.min(
-            300,
-            Math.max(180, availableWidth * .20),
-            availableWidth * .38
-          );
+        : reservedWidth;
 
       drawerHeight = 0;
 
@@ -419,7 +443,6 @@
 
     clearStory();
 
-    let fallbackUsed = false;
     let loaded = false;
 
     function imageLoaded() {
@@ -448,19 +471,13 @@
 
     }
 
-    lightboxImg.onload = imageLoaded;
+    loadImage(
+      lightboxImg,
+      [photo.src, photo.thumb],
+      imageLoaded,
+      function () {
 
-    lightboxImg.onerror = function () {
-
-      if (version !== imageVersion) return;
-
-      if (!fallbackUsed) {
-
-        fallbackUsed = true;
-
-        lightboxImg.src = photo.thumb;
-
-      } else {
+        if (version !== imageVersion) return;
 
         lightboxImg.style.opacity = "1";
 
@@ -469,17 +486,7 @@
         }
 
       }
-
-    };
-
-    lightboxImg.src = photo.src;
-
-    if (
-      lightboxImg.complete &&
-      lightboxImg.naturalWidth > 0
-    ) {
-      imageLoaded();
-    }
+    );
 
   }
 
